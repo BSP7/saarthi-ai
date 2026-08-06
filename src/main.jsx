@@ -5,10 +5,14 @@ import App from './App.jsx'
 import './index.css'
 import './i18n.js'
 
+import { AuthProvider } from './contexts/AuthContext.jsx'
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>
 )

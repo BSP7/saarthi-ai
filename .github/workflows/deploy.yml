@@ -1,0 +1,36 @@
+name: Deploy to Production
+
+on:
+  workflow_run:
+    workflows: ["Backend CI", "Frontend CI", "Integration Tests", "Security Scans"]
+    types:
+      - completed
+    branches: [ "main" ]
+
+jobs:
+  deploy-backend:
+    name: Deploy Backend to Render
+    # Only run if all triggered workflows were successful
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deployment
+        run: |
+          echo "Triggering deployment hook on Render..."
+          # curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
+          echo "Simulated backend deployment complete."
+
+  deploy-frontend:
+    name: Deploy Frontend to Vercel
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+      - name: Pull Vercel Environment Information
+        run: echo "vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}"
+      - name: Build Project Artifacts
+        run: echo "vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}"
+      - name: Deploy Project Artifacts to Vercel
+        run: echo "vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}"

@@ -1,0 +1,71 @@
+name: Integration Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  integration:
+    name: Full API Integration Test
+    runs-on: ubuntu-latest
+    
+    # Run PostgreSQL service container
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: user
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: saarthi_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: 'pip'
+
+    - name: Install backend dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install -r requirements-dev.txt
+        pip install httpx
+
+    - name: Run database migrations
+      env:
+        DATABASE_URL: postgresql://user:password@localhost/saarthi_db
+      run: |
+        alembic upgrade head
+
+    - name: Start FastAPI server in background
+      env:
+        DATABASE_URL: postgresql://user:password@localhost/saarthi_db
+        ENVIRONMENT: "development"
+        SECRET_KEY: "test-secret-key"
+      run: |
+        uvicorn main:app --host 0.0.0.0 --port 8000 &
+        # Wait for the server to be ready
+        sleep 5
+        curl --retry 5 --retry-connrefused http://localhost:8000/api/v1/system/health
+
+    - name: Run API integration tests
+      env:
+        DATABASE_URL: postgresql://user:password@localhost/saarthi_db
+      run: |
+        pytest tests/

@@ -2,11 +2,17 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import List, Dict, Any
 
+from api.v1.auth import router as auth_router
+from api.v1.profile import router as profile_router
+from api.v1.system import router as system_router
+
 router = APIRouter()
 
-@router.get("/health")
-def health_check():
-    return {"status": "ok", "service": "Saarthi AI API"}
+# Include V1 Routers
+router.include_router(system_router, tags=["System"])
+router.include_router(auth_router, prefix="/v1/auth", tags=["Authentication"])
+router.include_router(profile_router, prefix="/v1/profile", tags=["Profile"])
+
 
 # --- V2 API for 30-feature Two-Stage Architecture ---
 

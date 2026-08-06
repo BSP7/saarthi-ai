@@ -1,0 +1,53 @@
+name: Security Scans
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '0 0 * * 0' # Weekly run
+
+jobs:
+  security:
+    name: SAST and Dependency Audit
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install security tools
+      run: |
+        pip install bandit pip-audit
+
+    - name: Python SAST (Bandit)
+      run: |
+        bandit -r backend/ -ll -ii
+
+    - name: Python Dependency Audit (pip-audit)
+      run: |
+        pip-audit -r backend/requirements.txt || true # don't fail immediately on dev deps
+
+    - name: Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22.x"
+
+    - name: npm audit
+      run: |
+        npm audit || true
+
+    - name: Secret Scanning (Gitleaks)
+      uses: gitleaks/gitleaks-action@v2
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Container vulnerability scanning (Trivy placeholder)
+      run: |
+        echo "Trivy scan will be added here once Dockerfile is introduced."
+        # uses: aquasecurity/trivy-action@master

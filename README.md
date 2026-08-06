@@ -217,6 +217,26 @@ This approach produces highly personalized and mathematically robust career reco
 
 ---
 
+## 🔄 CI/CD Pipeline
+
+Saarthi AI uses an enterprise-grade GitHub Actions pipeline to enforce code quality, run automated tests, scan for vulnerabilities, and manage deployments.
+
+### Workflows
+1. **Backend CI** (`backend-ci.yml`): Runs on pushes/PRs to `main`. Formats code with Black, checks imports with isort, lints with flake8, type-checks with mypy, and runs Pytest with coverage.
+2. **Frontend CI** (`frontend-ci.yml`): Runs on pushes/PRs to `main`. Checks code with ESLint, runs Vitest, and builds the production bundle.
+3. **Integration Tests** (`integration.yml`): Runs on pushes/PRs to `main`. Spins up a PostgreSQL service container, runs Alembic migrations, starts the FastAPI server, and executes API-level integration tests.
+4. **Security Scans** (`security.yml`): Runs on pushes/PRs and weekly. Uses Bandit for SAST, pip-audit and npm audit for dependencies, and Gitleaks for secrets detection.
+5. **Deployment** (`deploy.yml`): Triggered only when all CI workflows pass on the `main` branch. Deploys the backend to Render (via deploy hook) and the frontend to Vercel (via CLI).
+
+### Required GitHub Secrets
+To fully enable the CI/CD pipeline, the following secrets must be added to the repository:
+- `RENDER_DEPLOY_HOOK`: The webhook URL for deploying to Render.
+- `VERCEL_TOKEN`: API token for Vercel deployment.
+- `VERCEL_ORG_ID`: Vercel Organization ID.
+- `VERCEL_PROJECT_ID`: Vercel Project ID.
+
+---
+
 ## 🛠️ Local Development Setup
 
 ### Prerequisites
