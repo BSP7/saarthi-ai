@@ -14,4 +14,8 @@ class SecurityConfig(BaseSettings):
     LOGIN_ATTEMPT_LIMIT: int = 5
     LOGIN_COOLDOWN_MINUTES: int = 15
 
+    class Config:
+        extra = "ignore"
+
 security_settings = SecurityConfig()
+

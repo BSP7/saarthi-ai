@@ -2,13 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Simple base styling */
-html, body, #root { height: 100%; }
-body { @apply bg-gray-50 text-gray-800; }
-.container { @apply max-w-3xl mx-auto px-4; }
-.card { @apply bg-white shadow rounded-lg p-6; }
-.btn { @apply inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 transition; }
-.btn-secondary { @apply inline-flex items-center justify-center rounded-md bg-gray-200 px-4 py-2 text-gray-800 hover:bg-gray-300 transition; }
-.select { @apply border rounded px-3 py-2; }
-.input { @apply border rounded px-3 py-2 w-full; }
-.label { @apply block text-sm font-medium mb-1; }
+@layer base {
+  html, body, #root {
+    min-height: 100%;
+    background-color: #090d16;
+    color: #f1f5f9;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090d16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
+  .card {
+    @apply bg-slate-900/80 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-2xl transition-all duration-300 hover:border-slate-700/80 text-slate-100;
+  }
+
+  .card-gradient {
+    @apply bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/30 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-2xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 hover:brightness-110 active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:brightness-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700/80 px-5 py-2.5 text-sm font-semibold text-slate-200 hover:text-white shadow-md active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-transparent hover:bg-blue-600/10 border border-blue-500/50 hover:border-blue-400 px-4 py-2 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-all duration-200 cursor-pointer;
+  }
+
+  .select {
+    @apply bg-slate-900/90 border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-all;
+  }
+
+  .input {
+    @apply bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-all w-full;
+  }
+
+  .label {
+    @apply block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5;
+  }
+
+  .badge-glow-blue {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 shadow-sm shadow-blue-500/10;
+  }
+
+  .badge-glow-green {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm shadow-emerald-500/10;
+  }
+
+  .badge-glow-amber {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm shadow-amber-500/10;
+  }
+
+  .badge-glow-purple {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20 shadow-sm shadow-purple-500/10;
+  }
+}

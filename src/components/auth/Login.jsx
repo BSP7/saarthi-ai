@@ -18,7 +18,7 @@ export default function Login() {
         setIsLoading(true);
         try {
             await login(email, password);
-            navigate('/');
+            navigate('/dashboard');
         } catch (err) {
             setError(err.response?.data?.detail || 'Failed to login');
         } finally {
@@ -27,31 +27,51 @@ export default function Login() {
     };
 
     return (
-        <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
-            <h2 className="text-2xl font-bold text-center mb-6">Login to Saarthi AI</h2>
-            {error && <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">{error}</div>}
-            <form onSubmit={handleSubmit}>
-                <Input
-                    label="Email Address"
-                    id="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
-                <Input
-                    label="Password"
-                    id="password"
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
-                <Button type="submit" isLoading={isLoading}>Sign In</Button>
-            </form>
-            <p className="mt-4 text-center text-sm text-gray-600">
-                Don't have an account? <Link to="/register" className="text-blue-600 hover:underline">Register</Link>
-            </p>
+        <div className="max-w-md mx-auto py-12">
+            <div className="card-gradient space-y-6">
+                <div className="text-center space-y-1">
+                    <span className="badge-glow-blue text-xs mb-2">Welcome Back</span>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">Sign In to Saarthi AI</h2>
+                    <p className="text-xs text-slate-400">Access your saved roadmaps and assessment history.</p>
+                </div>
+
+                {error && (
+                    <div className="p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded-xl font-medium">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <Input
+                        label="Email Address"
+                        id="email"
+                        type="email"
+                        required
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <Input
+                        label="Password"
+                        id="password"
+                        type="password"
+                        required
+                        placeholder="••••••••"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <Button type="submit" isLoading={isLoading} className="py-3 mt-2">
+                        Sign In →
+                    </Button>
+                </form>
+
+                <p className="text-center text-xs text-slate-400">
+                    Don't have an account?{' '}
+                    <Link to="/register" className="text-blue-400 font-bold hover:underline">
+                        Create One Free
+                    </Link>
+                </p>
+            </div>
         </div>
     );
 }

@@ -5,6 +5,9 @@ from typing import List, Dict, Any
 from api.v1.auth import router as auth_router
 from api.v1.profile import router as profile_router
 from api.v1.system import router as system_router
+from api.v1.dashboard import router as dashboard_router
+from api.v2.skill_gap import router as skill_gap_router
+from api.v2.roadmap import router as roadmap_router
 
 router = APIRouter()
 
@@ -12,7 +15,11 @@ router = APIRouter()
 router.include_router(system_router, tags=["System"])
 router.include_router(auth_router, prefix="/v1/auth", tags=["Authentication"])
 router.include_router(profile_router, prefix="/v1/profile", tags=["Profile"])
+router.include_router(dashboard_router, prefix="/v1/dashboard", tags=["Dashboard"])
 
+# Include V2 Routers
+router.include_router(skill_gap_router, prefix="/v2/recommendation", tags=["Skill Gap Analysis"])
+router.include_router(roadmap_router, prefix="/v2/roadmap", tags=["Roadmap Generator"])
 
 # --- V2 API for 30-feature Two-Stage Architecture ---
 
@@ -35,3 +42,4 @@ def get_recommendations_v2(data: AssessmentDataV2):
         "user_id": data.user_id,
         "results": results
     }
+

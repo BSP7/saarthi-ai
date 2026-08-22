@@ -19,9 +19,8 @@ export default function Register() {
         setIsLoading(true);
         try {
             await register(fullName, email, password);
-            // Auto login after registration
             await login(email, password);
-            navigate('/');
+            navigate('/dashboard');
         } catch (err) {
             setError(err.response?.data?.detail || 'Failed to register');
         } finally {
@@ -30,40 +29,61 @@ export default function Register() {
     };
 
     return (
-        <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
-            <h2 className="text-2xl font-bold text-center mb-6">Create an Account</h2>
-            {error && <div className="mb-4 p-3 bg-red-100 text-red-700 rounded">{error}</div>}
-            <form onSubmit={handleSubmit}>
-                <Input
-                    label="Full Name"
-                    id="fullName"
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                />
-                <Input
-                    label="Email Address"
-                    id="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
-                <Input
-                    label="Password"
-                    id="password"
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    error={password && password.length < 8 ? "Password must be at least 8 characters" : ""}
-                />
-                <Button type="submit" isLoading={isLoading}>Register</Button>
-            </form>
-            <p className="mt-4 text-center text-sm text-gray-600">
-                Already have an account? <Link to="/login" className="text-blue-600 hover:underline">Login</Link>
-            </p>
+        <div className="max-w-md mx-auto py-12">
+            <div className="card-gradient space-y-6">
+                <div className="text-center space-y-1">
+                    <span className="badge-glow-blue text-xs mb-2">Student Registration</span>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">Create Your Account</h2>
+                    <p className="text-xs text-slate-400">Unlock full access to AI recommendations and roadmaps.</p>
+                </div>
+
+                {error && (
+                    <div className="p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded-xl font-medium">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <Input
+                        label="Full Name"
+                        id="fullName"
+                        type="text"
+                        required
+                        placeholder="John Doe"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                    />
+                    <Input
+                        label="Email Address"
+                        id="email"
+                        type="email"
+                        required
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <Input
+                        label="Password"
+                        id="password"
+                        type="password"
+                        required
+                        placeholder="Minimum 8 characters"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        error={password && password.length < 8 ? "Password must be at least 8 characters" : ""}
+                    />
+                    <Button type="submit" isLoading={isLoading} className="py-3 mt-2">
+                        Create Free Account →
+                    </Button>
+                </form>
+
+                <p className="text-center text-xs text-slate-400">
+                    Already have an account?{' '}
+                    <Link to="/login" className="text-blue-400 font-bold hover:underline">
+                        Sign In
+                    </Link>
+                </p>
+            </div>
         </div>
     );
 }
