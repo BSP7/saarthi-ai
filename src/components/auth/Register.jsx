@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { Input } from '../ui/Input';
-import { Button } from '../ui/Button';
 
 export default function Register() {
     const { register, login } = useAuth();
@@ -72,9 +71,9 @@ export default function Register() {
                         onChange={(e) => setPassword(e.target.value)}
                         error={password && password.length < 8 ? "Password must be at least 8 characters" : ""}
                     />
-                    <Button type="submit" isLoading={isLoading} className="py-3 mt-2">
-                        Create Free Account →
-                    </Button>
+                    <button type="submit" disabled={isLoading} className="btn w-full py-3 mt-2">
+                        {isLoading ? 'Processing...' : 'Create Free Account →'}
+                    </button>
                 </form>
 
                 <p className="text-center text-xs text-slate-400">

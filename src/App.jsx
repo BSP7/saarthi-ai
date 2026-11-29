@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Link, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import Home from './components/Home.jsx'
 import MarksForm from './components/MarksForm.jsx'
 import Quiz from './components/Quiz.jsx'
@@ -8,7 +8,6 @@ import Dashboard from './components/Dashboard.jsx'
 import RoadmapView from './components/RoadmapView.jsx'
 import Login from './components/auth/Login.jsx'
 import Register from './components/auth/Register.jsx'
-import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
 import Profile from './components/Profile.jsx'
 import LanguageSwitcher from './components/ui/LanguageSwitcher.jsx'
 import { useTranslation } from 'react-i18next'
@@ -178,9 +177,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           
-          <Route element={<ProtectedRoute />}>
-            <Route path="/profile" element={<Profile />} />
-          </Route>
+          <Route path="/profile" element={isLoading ? <div className="flex justify-center items-center h-64">Loading...</div> : isAuthenticated ? <Profile /> : <Navigate to="/login" state={{ from: location }} replace />} />
         </Routes>
       </main>
 

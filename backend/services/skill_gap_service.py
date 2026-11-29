@@ -2,6 +2,7 @@ import os
 import pandas as pd
 import numpy as np
 from typing import Dict, Any, List
+from ai.recommendation_v2 import to_snake_case
 
 _dataset = None
 _feature_names = None
@@ -65,9 +66,6 @@ def load_dataset():
             else:
                 # Fallback to feature columns
                 _feature_names = [c for c in df.columns if c not in ['soc_code', 'occupation_title', 'target_domain', 'description']]
-
-def to_snake_case(s: str) -> str:
-    return s.lower().replace(' ', '_')
 
 class SkillGapService:
     def __init__(self):

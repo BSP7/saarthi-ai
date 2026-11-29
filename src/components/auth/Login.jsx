@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { Input } from '../ui/Input';
-import { Button } from '../ui/Button';
 
 export default function Login() {
     const { login } = useAuth();
@@ -60,9 +59,9 @@ export default function Login() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                     />
-                    <Button type="submit" isLoading={isLoading} className="py-3 mt-2">
-                        Sign In →
-                    </Button>
+                    <button type="submit" disabled={isLoading} className="btn w-full py-3 mt-2">
+                        {isLoading ? 'Processing...' : 'Sign In →'}
+                    </button>
                 </form>
 
                 <p className="text-center text-xs text-slate-400">

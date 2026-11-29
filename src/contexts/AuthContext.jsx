@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { jwtDecode } from 'jwt-decode';
 import apiClient, { setAccessToken } from '../services/apiClient';
+
+const decodeSub = (token) => JSON.parse(atob(token.split('.')[1])).sub;
 
 const AuthContext = createContext(null);
 
@@ -16,8 +17,7 @@ export const AuthProvider = ({ children }) => {
                 const response = await apiClient.post('/v1/auth/refresh');
                 const token = response.data.access_token;
                 setAccessToken(token);
-                const decoded = jwtDecode(token);
-                setUser({ id: decoded.sub }); // Basic user info, fetch full profile if needed
+                setUser({ id: decodeSub(token) }); // Basic user info, fetch full profile if needed
                 setIsAuthenticated(true);
             } catch (err) {
                 console.log('No valid session found');
@@ -41,8 +41,7 @@ export const AuthProvider = ({ children }) => {
         const response = await apiClient.post('/v1/auth/login', { email, password });
         const token = response.data.access_token;
         setAccessToken(token);
-        const decoded = jwtDecode(token);
-        setUser({ id: decoded.sub });
+        setUser({ id: decodeSub(token) });
         setIsAuthenticated(true);
         return response.data;
     };

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import apiClient from '../services/apiClient';
 import { Input } from './ui/Input';
-import { Button } from './ui/Button';
 
 export default function Profile() {
     const { user, logout } = useAuth();

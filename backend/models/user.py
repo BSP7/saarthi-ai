@@ -17,7 +17,6 @@ class User(Base):
 
     profile = relationship("UserProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
     assessments = relationship("Assessment", back_populates="user", cascade="all, delete-orphan")
-    skills = relationship("UserSkill", back_populates="user", cascade="all, delete-orphan")
     sessions = relationship("UserSession", back_populates="user", cascade="all, delete-orphan")
     refresh_tokens = relationship("RefreshToken", back_populates="user", cascade="all, delete-orphan")
     audit_logs = relationship("AuditLog", back_populates="user", cascade="all, delete-orphan")
@@ -43,17 +42,6 @@ class UserProfile(Base):
     bio = Column(Text, nullable=True)
 
     user = relationship("User", back_populates="profile")
-
-class UserSkill(Base):
-    __tablename__ = "user_skills"
-
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
-    skill_id = Column(UUID(as_uuid=True), ForeignKey("skills.id"), nullable=False)
-    proficiency_level = Column(String(50), nullable=False)
-
-    user = relationship("User", back_populates="skills")
-    skill = relationship("Skill", back_populates="user_skills")
 
 class UserSession(Base):
     __tablename__ = "user_sessions"

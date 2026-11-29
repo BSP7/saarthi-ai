@@ -5,8 +5,7 @@ from services.session_service import SessionService
 from repositories.user_repository import UserRepository
 from repositories.session_repository import SessionRepository
 from repositories.audit_repository import AuditRepository
-from core.exceptions import AuthenticationError, UserNotFoundError
-from validators.email_validator import EmailValidator
+from core.exceptions import AuthenticationError
 
 class AuthenticationService:
     def __init__(self, db: Session):
@@ -17,9 +16,7 @@ class AuthenticationService:
         self.db = db
 
     def register(self, full_name: str, email: str, password: str, ip_address: str = None, device: str = None):
-        # 1. Validate
-        EmailValidator.validate(email)
-        
+        # 1. Check duplicate email
         if self.user_repo.get_user_by_email(email):
             self.audit_repo.log_event("registration", "failed", ip_address=ip_address, device=device)
             raise AuthenticationError("Email already registered")

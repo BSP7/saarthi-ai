@@ -8,7 +8,6 @@ sqlalchemy
 psycopg2-binary
 alembic
 pydantic[email]
-passlib[bcrypt]
+bcrypt
 PyJWT
-python-multipart
 pydantic-settings

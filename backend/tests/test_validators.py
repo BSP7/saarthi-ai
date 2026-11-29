@@ -1,6 +1,5 @@
 import pytest
 from validators.password_validator import PasswordValidator
-from validators.email_validator import EmailValidator
 from core.exceptions import ValidationError
 
 def test_password_validator_success():
@@ -18,9 +17,3 @@ def test_password_validator_no_number():
     with pytest.raises(ValidationError, match="number"):
         PasswordValidator.validate("WeakPassWord")
 
-def test_email_validator_success():
-    EmailValidator.validate("test@example.com") # Should not raise
-
-def test_email_validator_invalid():
-    with pytest.raises(ValidationError, match="Invalid email"):
-        EmailValidator.validate("testexample.com")
