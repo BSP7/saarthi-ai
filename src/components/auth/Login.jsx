@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Input } from '../ui/Input';
 
 export default function Login() {
+    const { t } = useTranslation();
     const { login } = useAuth();
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
@@ -29,9 +31,9 @@ export default function Login() {
         <div className="max-w-md mx-auto py-12">
             <div className="card-gradient space-y-6">
                 <div className="text-center space-y-1">
-                    <span className="badge-glow-blue text-xs mb-2">Welcome Back</span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">Sign In to Saarthi AI</h2>
-                    <p className="text-xs text-slate-400">Access your saved roadmaps and assessment history.</p>
+                    <span className="badge-glow-blue text-xs mb-2">{t('auth_welcome_back', 'Welcome Back')}</span>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">{t('auth_signin_title', 'Sign In to Saarthi AI')}</h2>
+                    <p className="text-xs text-[#D8D7D2]/70">{t('auth_signin_desc', 'Access your saved roadmaps and assessment history.')}</p>
                 </div>
 
                 {error && (
@@ -42,7 +44,7 @@ export default function Login() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
-                        label="Email Address"
+                        label={t('auth_email', 'Email Address')}
                         id="email"
                         type="email"
                         required
@@ -51,7 +53,7 @@ export default function Login() {
                         onChange={(e) => setEmail(e.target.value)}
                     />
                     <Input
-                        label="Password"
+                        label={t('auth_password', 'Password')}
                         id="password"
                         type="password"
                         required
@@ -60,14 +62,14 @@ export default function Login() {
                         onChange={(e) => setPassword(e.target.value)}
                     />
                     <button type="submit" disabled={isLoading} className="btn w-full py-3 mt-2">
-                        {isLoading ? 'Processing...' : 'Sign In →'}
+                        {isLoading ? t('processing', 'Processing...') : t('auth_signin_btn', 'Sign In →')}
                     </button>
                 </form>
 
-                <p className="text-center text-xs text-slate-400">
-                    Don't have an account?{' '}
-                    <Link to="/register" className="text-blue-400 font-bold hover:underline">
-                        Create One Free
+                <p className="text-center text-xs text-[#D8D7D2]/70">
+                    {t('auth_no_account', "Don't have an account?")}{' '}
+                    <Link to="/register" className="text-[#D8D7D2] font-bold hover:underline">
+                        {t('auth_create_one_free', 'Create One Free')}
                     </Link>
                 </p>
             </div>

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import apiClient from '../services/apiClient'
 import { useAuth } from '../contexts/AuthContext'
 import SkillGapModal from './SkillGapModal'
+import { generateOfflineRecommendations } from '../utils/offlineEngine'
 
 export default function Result() {
   const { t } = useTranslation()
@@ -72,8 +73,12 @@ export default function Result() {
       } catch (e) {}
       
     } catch (err) {
-      console.error(err)
-      setError(err.response?.data?.detail || err.message)
+      console.warn('Backend unreachable, using offline recommendation engine:', err.message)
+      const offlineResults = { ...generateOfflineRecommendations(features), user_features: features }
+      setResults(offlineResults)
+      try {
+        localStorage.setItem('saarthi_v2_dashboard', JSON.stringify(offlineResults))
+      } catch (e) {}
     } finally {
       setLoading(false)
     }
@@ -138,8 +143,8 @@ export default function Result() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-28 space-y-6">
-        <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-        <div className="text-xl font-medium text-slate-200 animate-pulse">{loadingText}</div>
+        <div className="w-16 h-16 border-4 border-[#9E2E1E] border-t-transparent rounded-full animate-spin"></div>
+        <div className="text-xl font-medium text-[#D8D7D2] animate-pulse">{loadingText}</div>
       </div>
     )
   }
@@ -149,7 +154,7 @@ export default function Result() {
       <div className="card max-w-xl mx-auto space-y-4 text-center py-12">
         <div className="text-4xl">⚠️</div>
         <h2 className="text-2xl font-bold text-white">Something went wrong</h2>
-        <p className="text-slate-400">{error}</p>
+        <p className="text-[#D8D7D2]/70">{error}</p>
         <button className="btn mt-4" onClick={handleReset}>Try Again</button>
       </div>
     )
@@ -162,19 +167,19 @@ export default function Result() {
       
       {/* Header section */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#9E2E1E]/10 border border-[#9E2E1E]/30 text-[#D8D7D2] text-xs font-bold uppercase tracking-wider">
           {t('result_tag', 'AI Career Intelligence Output')}
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-display">
           {t('result_title', 'Your Personalized Career Report')}
         </h1>
-        <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
+        <p className="text-[#D8D7D2]/70 max-w-xl mx-auto text-sm sm:text-base">
           {t('result_subtitle', 'Computed across 30 psychometric dimensions using our trained Random Forest classifier and Cosine Similarity matcher.')}
         </p>
       </div>
 
       {/* Strengths Section */}
-      <div className="card-gradient border-slate-800 space-y-4">
+      <div className="card-gradient border-[#D8D7D2]/15 space-y-4">
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
           <span>✨</span> {t('result_strengths_title', 'Your Verified Top Strengths')}
         </h2>
@@ -188,14 +193,14 @@ export default function Result() {
       </div>
 
       {/* Domains Section */}
-      <div className="card-gradient border-slate-800 space-y-4">
+      <div className="card-gradient border-[#D8D7D2]/15 space-y-4">
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
           <span>🎯</span> {t('result_domains_title', 'Top 3 Recommended Career Domains')}
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
           {results.top_domains?.map((domain, idx) => (
-            <div key={idx} className="bg-slate-950/70 border border-slate-800/80 rounded-2xl p-5 text-center hover:border-blue-500/40 transition-colors">
-              <div className="text-xs text-blue-400 font-extrabold uppercase tracking-widest mb-1.5">Rank #{idx + 1}</div>
+            <div key={idx} className="bg-[#182B30]/70 border border-[#D8D7D2]/15/80 rounded-2xl p-5 text-center hover:border-[#9E2E1E]/40 transition-colors">
+              <div className="text-xs text-[#D8D7D2] font-extrabold uppercase tracking-widest mb-1.5">Rank #{idx + 1}</div>
               <div className="text-white font-bold text-base">{domain}</div>
             </div>
           ))}
@@ -204,32 +209,32 @@ export default function Result() {
 
       {/* Careers Section */}
       <div className="space-y-6">
-        <div className="flex justify-between items-center border-b border-slate-800 pb-3">
+        <div className="flex justify-between items-center border-b border-[#D8D7D2]/15 pb-3">
           <div>
             <h2 className="text-2xl font-extrabold text-white">{t('result_occupations_title', 'Top 5 Matched Occupations')}</h2>
-            <p className="text-xs text-slate-400 mt-0.5">{t('result_occupations_subtitle', 'Ranked by Cosine Similarity against the O*NET National Career Database')}</p>
+            <p className="text-xs text-[#D8D7D2]/70 mt-0.5">{t('result_occupations_subtitle', 'Ranked by Cosine Similarity against the O*NET National Career Database')}</p>
           </div>
         </div>
 
         <div className="space-y-5">
           {results.careers?.map((career, idx) => (
-            <div key={idx} className="card relative overflow-hidden space-y-5 hover:border-blue-500/50 hover:bg-slate-900/90 transition-all">
-              <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-blue-500 to-indigo-600"></div>
+            <div key={idx} className="card relative overflow-hidden space-y-5 hover:border-[#9E2E1E]/50 hover:bg-[#164346]/90 transition-all">
+              <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-[#9E2E1E] to-indigo-600"></div>
               
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div>
                   <h3 className="text-2xl font-extrabold text-white">{career.title}</h3>
-                  <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mt-1">{career.domain}</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#D8D7D2] mt-1">{career.domain}</div>
                 </div>
-                <div className="bg-blue-500/10 border border-blue-500/30 text-blue-300 px-4 py-1.5 rounded-full text-sm font-extrabold flex items-center gap-1.5 shadow-sm shadow-blue-500/10">
+                <div className="bg-[#9E2E1E]/10 border border-[#9E2E1E]/30 text-[#D8D7D2] px-4 py-1.5 rounded-full text-sm font-extrabold flex items-center gap-1.5 shadow-sm shadow-[#7B241E]/10">
                   <span>🎯</span> {career.match_score}% {t('result_match', 'Match')}
                 </div>
               </div>
 
-              <p className="text-slate-300 text-sm leading-relaxed">{career.description}</p>
+              <p className="text-[#D8D7D2]/85 text-sm leading-relaxed">{career.description}</p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#D8D7D2]/15/80">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     onClick={() => handleOpenSkillGap(career)}
@@ -241,7 +246,7 @@ export default function Result() {
 
                   <button
                     onClick={() => handleGenerateRoadmap(career)}
-                    className="btn text-xs py-2 px-4 shadow-sm shadow-blue-500/20"
+                    className="btn text-xs py-2 px-4 shadow-sm shadow-[#7B241E]/20"
                   >
                     <span>🗺️</span>
                     <span>{t('result_generate_roadmap', 'Generate 6-Month Roadmap')}</span>

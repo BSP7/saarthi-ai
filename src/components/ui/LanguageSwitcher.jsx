@@ -10,7 +10,7 @@ export const LANGUAGES = [
 ];
 
 export default function LanguageSwitcher({ className = '' }) {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -37,20 +37,20 @@ export default function LanguageSwitcher({ className = '' }) {
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-bold text-slate-200 hover:border-blue-500/60 hover:text-white shadow-sm transition-all cursor-pointer"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#164346]/90 border border-[#D8D7D2]/25/80 text-xs font-bold text-[#D8D7D2] hover:border-[#9E2E1E]/60 hover:text-white shadow-sm transition-all cursor-pointer"
         aria-label="Select Language"
       >
         <span className="text-sm">{currentLang.flag}</span>
         <span className="font-semibold">{currentLang.native}</span>
-        <span className="text-[10px] text-slate-400">({currentLang.short})</span>
-        <span className="text-[10px] text-slate-500 ml-0.5">▼</span>
+        <span className="text-[10px] text-[#D8D7D2]/70">({currentLang.short})</span>
+        <span className="text-[10px] text-[#D8D7D2]/50 ml-0.5">▼</span>
       </button>
 
       {/* Floating Glassmorphic Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-52 bg-slate-900/95 backdrop-blur-2xl border border-slate-700/90 rounded-2xl shadow-2xl p-1.5 z-50 animate-fadeIn">
-          <div className="px-3 py-2 text-[10px] uppercase font-extrabold tracking-wider text-slate-400 border-b border-slate-800">
-            Select Language
+        <div className="absolute right-0 mt-2 w-52 bg-[#164346]/95 backdrop-blur-2xl border border-[#D8D7D2]/25/90 rounded-2xl shadow-2xl p-1.5 z-50 animate-fadeIn">
+          <div className="px-3 py-2 text-[10px] uppercase font-extrabold tracking-wider text-[#D8D7D2]/70 border-b border-[#D8D7D2]/15">
+            {t('select_language', 'Select Language')}
           </div>
           <div className="space-y-1 mt-1">
             {LANGUAGES.map((lang) => {
@@ -61,18 +61,18 @@ export default function LanguageSwitcher({ className = '' }) {
                   onClick={() => handleSelect(lang.code)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                     isSelected
-                      ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40 font-bold shadow-sm'
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      ? 'bg-[#9E2E1E]/20 text-[#D8D7D2] border border-[#9E2E1E]/40 font-bold shadow-sm'
+                      : 'text-[#D8D7D2]/85 hover:bg-[#164346]/80 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">{lang.flag}</span>
                     <div className="text-left">
-                      <div className="font-bold text-slate-100">{lang.native}</div>
-                      <div className="text-[10px] text-slate-400">{lang.label}</div>
+                      <div className="font-bold text-[#D8D7D2]">{lang.native}</div>
+                      <div className="text-[10px] text-[#D8D7D2]/70">{lang.label}</div>
                     </div>
                   </div>
-                  {isSelected && <span className="text-blue-400 font-extrabold">✓</span>}
+                  {isSelected && <span className="text-[#D8D7D2] font-extrabold">✓</span>}
                 </button>
               );
             })}

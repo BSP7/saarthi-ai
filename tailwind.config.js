@@ -12,12 +12,19 @@ export default {
         display: ['Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       colors: {
+        brand: {
+          bg: '#182B30',
+          surface: '#164346',
+          text: '#D8D7D2',
+          crimson: '#7B241E',
+          accent: '#9E2E1E',
+        },
         dark: {
-          bg: '#090d16',
-          surface: '#0f172a',
-          card: '#131b2e',
-          border: '#1e293b',
-          borderHover: '#334155'
+          bg: '#182B30',
+          surface: '#164346',
+          card: '#164346',
+          border: '#1f5357',
+          borderHover: '#9E2E1E'
         }
       },
       animation: {
@@ -30,8 +37,8 @@ export default {
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 15px rgba(59, 130, 246, 0.2)' },
-          '100%': { boxShadow: '0 0 25px rgba(99, 102, 241, 0.4)' },
+          '0%': { boxShadow: '0 0 15px rgba(158, 46, 30, 0.25)' },
+          '100%': { boxShadow: '0 0 25px rgba(123, 36, 30, 0.45)' },
         }
       }
     },

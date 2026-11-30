@@ -23,7 +23,7 @@ export default function Home({ setMode }) {
       <div className="text-center space-y-6 max-w-4xl mx-auto pt-6">
         
         {/* Glow Tag */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-500/10">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#9E2E1E]/10 border border-[#9E2E1E]/20 text-[#D8D7D2] text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#7B241E]/10">
           <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
           <span>{t('hero_tag', 'Next-Generation Career Intelligence & Roadmap Engine')}</span>
         </div>
@@ -31,20 +31,20 @@ export default function Home({ setMode }) {
         {/* Headline */}
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight font-display">
           {t('hero_title_1', 'Discover Your Ideal Career Path with')}{' '}
-          <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#D8D7D2] via-[#D8D7D2] to-[#9E2E1E] bg-clip-text text-transparent">
             {t('hero_title_gradient', 'AI & O*NET Precision')}
           </span>
         </h1>
 
         {/* Subtitle */}
-        <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-[#D8D7D2]/85 max-w-2xl mx-auto leading-relaxed">
           {t('hero_subtitle', 'Unlock personalized career suitability scores across 30 psychometric dimensions, pinpoint critical skill gaps, and execute customized 6-month learning roadmaps.')}
         </p>
 
         {/* Primary Call to Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <button
-            className="btn text-base py-3.5 px-8 shadow-xl shadow-blue-600/30 w-full sm:w-auto"
+            className="btn text-base py-3.5 px-8 shadow-xl shadow-[#7B241E]/30 w-full sm:w-auto"
             onClick={() => { setMode('completed'); navigate('/quiz', { state: { mode: 'completed' } }) }}
           >
             <span>✨ {t('hero_cta_assessment', 'Start Full AI Assessment')}</span>
@@ -66,7 +66,7 @@ export default function Home({ setMode }) {
               <span className="text-2xl">⏳</span>
               <div>
                 <div className="text-sm font-bold text-amber-300">{t('resume_banner_title', 'Previous Session Detected')}</div>
-                <div className="text-xs text-slate-400">{t('resume_banner_desc', 'You have an in-progress assessment or cached recommendation report.')}</div>
+                <div className="text-xs text-[#D8D7D2]/70">{t('resume_banner_desc', 'You have an in-progress assessment or cached recommendation report.')}</div>
               </div>
             </div>
             <div className="flex items-center gap-2.5 w-full sm:w-auto">
@@ -81,7 +81,7 @@ export default function Home({ setMode }) {
                 {t('resume_btn', 'Resume Session')}
               </button>
               <button 
-                className="px-3 py-2 text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800/80 rounded-xl transition-colors"
+                className="px-3 py-2 text-xs font-semibold text-[#D8D7D2]/70 hover:text-[#D8D7D2] hover:bg-[#164346]/80 rounded-xl transition-colors"
                 onClick={() => {
                   try {
                     sessionStorage.clear()
@@ -102,32 +102,32 @@ export default function Home({ setMode }) {
       <div className="grid md:grid-cols-3 gap-6 pt-4">
         
         {/* Card 1 */}
-        <div className="card space-y-4 group hover:border-blue-500/50 hover:bg-slate-900/90 transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+        <div className="card space-y-4 group hover:border-[#9E2E1E]/50 hover:bg-[#164346]/90 transition-all">
+          <div className="w-12 h-12 rounded-2xl bg-[#9E2E1E]/10 border border-[#9E2E1E]/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
             🧠
           </div>
-          <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+          <h3 className="text-xl font-bold text-white group-hover:text-[#D8D7D2] transition-colors">
             {t('pillar_onet_title', '30-Feature O*NET Engine')}
           </h3>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#D8D7D2]/85 leading-relaxed">
             {t('pillar_onet_desc', 'Evaluates Holland RIASEC interests, foundational skills, cognitive abilities, and domain knowledge against real-world occupation vectors.')}
           </p>
           <div className="pt-2">
-            <span className="text-xs text-blue-400 font-semibold flex items-center gap-1 group-hover:underline">
+            <span className="text-xs text-[#D8D7D2] font-semibold flex items-center gap-1 group-hover:underline">
               {t('pillar_onet_badge', 'Random Forest & Cosine Similarity →')}
             </span>
           </div>
         </div>
 
         {/* Card 2 */}
-        <div className="card space-y-4 group hover:border-indigo-500/50 hover:bg-slate-900/90 transition-all">
+        <div className="card space-y-4 group hover:border-indigo-500/50 hover:bg-[#164346]/90 transition-all">
           <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
             ⚡
           </div>
           <h3 className="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">
             {t('pillar_gap_title', 'Skill Gap Delta Analysis')}
           </h3>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#D8D7D2]/85 leading-relaxed">
             {t('pillar_gap_desc', 'Instantly benchmark your current competencies against your target role. Pinpoint exact missing skills and get direct links to industry certifications.')}
           </p>
           <div className="pt-2">
@@ -138,14 +138,14 @@ export default function Home({ setMode }) {
         </div>
 
         {/* Card 3 */}
-        <div className="card space-y-4 group hover:border-purple-500/50 hover:bg-slate-900/90 transition-all">
+        <div className="card space-y-4 group hover:border-purple-500/50 hover:bg-[#164346]/90 transition-all">
           <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
             🗺️
           </div>
           <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
             {t('pillar_roadmap_title', '6-Month Dynamic Roadmaps')}
           </h3>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          <p className="text-sm text-[#D8D7D2]/85 leading-relaxed">
             {t('pillar_roadmap_desc', 'Receive structured 4-phase learning milestones with recommended projects, study resources, and progress tracking checklists.')}
           </p>
           <div className="pt-2">
@@ -158,13 +158,13 @@ export default function Home({ setMode }) {
       </div>
 
       {/* Quick Access Dashboard Banner */}
-      <div className="bg-gradient-to-r from-blue-900/40 via-indigo-900/40 to-slate-900/80 border border-blue-500/30 rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-[#164346]/40 via-[#7B241E]/40 to-[#182B30]/80 border border-[#9E2E1E]/30 rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left z-10">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#D8D7D2] bg-[#9E2E1E]/10 border border-[#9E2E1E]/20 px-3 py-1 rounded-full">
             {t('hub_tag', 'Centralized Student Hub')}
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('hub_title', 'Manage All Your Career Goals in One Place')}</h2>
-          <p className="text-sm text-slate-300 max-w-xl">
+          <p className="text-sm text-[#D8D7D2]/85 max-w-xl">
             {t('hub_desc', 'Save bookmarked careers, track active learning roadmaps, log milestone completions, and view your psychometric assessment history.')}
           </p>
         </div>

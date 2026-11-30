@@ -30,6 +30,8 @@ export default function Quiz() {
 
   const currentSection = SECTIONS[currentStep]
   const currentQuestions = assessmentData.questions.slice(currentSection.start, currentSection.end)
+  const sectionTitle = t(`quiz_sec_${currentSection.id}_title`, currentSection.title)
+  const sectionDesc = t(`quiz_sec_${currentSection.id}_desc`, currentSection.desc)
 
   const handleSelect = (qId, weight) => {
     setAnswers(prev => {
@@ -87,43 +89,43 @@ export default function Quiz() {
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
       
       {/* Header Stepper Card */}
-      <div className="card-gradient space-y-4 border-slate-700/80">
+      <div className="card-gradient space-y-4 border-[#D8D7D2]/25/80">
         
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-2xl shadow-inner">
+            <div className="w-12 h-12 rounded-2xl bg-[#9E2E1E]/10 border border-[#9E2E1E]/30 flex items-center justify-center text-2xl shadow-inner">
               {currentSection.icon}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-extrabold uppercase tracking-widest text-blue-400">
+                <span className="text-xs font-extrabold uppercase tracking-widest text-[#D8D7D2]">
                   {t('quiz_section_title', 'Section')} {currentStep + 1} {t('quiz_of', 'of')} {SECTIONS.length}
                 </span>
-                <span className="text-xs text-slate-500">•</span>
-                <span className="text-xs text-slate-400 font-semibold">
+                <span className="text-xs text-[#D8D7D2]/50">•</span>
+                <span className="text-xs text-[#D8D7D2]/70 font-semibold">
                   {answeredInSection} {t('quiz_of', 'of')} {currentQuestions.length} {t('quiz_answered', 'Answered')}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-display">
-                {currentSection.title}
+                {sectionTitle}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-950/80 px-4 py-2 rounded-xl border border-slate-800 text-xs font-bold text-slate-300">
+          <div className="flex items-center gap-2 bg-[#182B30]/80 px-4 py-2 rounded-xl border border-[#D8D7D2]/15 text-xs font-bold text-[#D8D7D2]/85">
             <span>{t('quiz_overall_test', 'Overall Test')}:</span>
-            <span className="text-blue-400 text-sm font-extrabold">{overallProgress}%</span>
+            <span className="text-[#D8D7D2] text-sm font-extrabold">{overallProgress}%</span>
           </div>
         </div>
 
-        <p className="text-sm text-slate-300">
-          {currentSection.desc}
+        <p className="text-sm text-[#D8D7D2]/85">
+          {sectionDesc}
         </p>
 
         {/* Dynamic Progress Bar */}
-        <div className="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-slate-800">
+        <div className="w-full bg-[#182B30] rounded-full h-2.5 overflow-hidden border border-[#D8D7D2]/15">
           <div 
-            className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-500 h-2.5 rounded-full transition-all duration-500 shadow-sm shadow-blue-500/50" 
+            className="bg-gradient-to-r from-[#9E2E1E] via-indigo-500 to-purple-500 h-2.5 rounded-full transition-all duration-500 shadow-sm shadow-[#7B241E]/50" 
             style={{ width: `${((currentStep + (answeredInSection / currentQuestions.length)) / SECTIONS.length) * 100}%` }}
           ></div>
         </div>
@@ -139,10 +141,10 @@ export default function Quiz() {
               }}
               className={`p-2 rounded-xl text-center text-xs font-semibold transition-all ${
                 idx === currentStep
-                  ? 'bg-blue-600/20 border border-blue-500/50 text-blue-300 shadow-sm'
+                  ? 'bg-[#9E2E1E]/20 border border-[#9E2E1E]/50 text-[#D8D7D2] shadow-sm'
                   : idx < currentStep
-                  ? 'bg-slate-800/40 text-emerald-400 border border-emerald-500/20'
-                  : 'bg-slate-950/40 text-slate-500 border border-slate-800/40'
+                  ? 'bg-[#164346]/40 text-emerald-400 border border-emerald-500/20'
+                  : 'bg-[#182B30]/40 text-[#D8D7D2]/50 border border-[#D8D7D2]/15/40'
               }`}
             >
               <div className="truncate">{sec.icon} {sec.title.split(' ')[0]}</div>
@@ -161,15 +163,15 @@ export default function Quiz() {
               key={q.id} 
               className={`p-6 rounded-2xl border transition-all duration-300 ${
                 isAnswered 
-                  ? 'bg-slate-900/80 border-slate-800/90' 
-                  : 'bg-slate-900/50 border-slate-800/60 hover:border-slate-700'
+                  ? 'bg-[#164346]/80 border-[#D8D7D2]/15/90' 
+                  : 'bg-[#164346]/50 border-[#D8D7D2]/15/60 hover:border-[#D8D7D2]/25'
               }`}
             >
               <div className="flex items-start gap-3 mb-4">
-                <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold">
+                <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-[#164346] border border-[#D8D7D2]/25 text-[#D8D7D2]/85 flex items-center justify-center text-xs font-bold">
                   {currentSection.start + qIndex + 1}
                 </span>
-                <div className="font-semibold text-base sm:text-lg text-slate-100 leading-snug">
+                <div className="font-semibold text-base sm:text-lg text-[#D8D7D2] leading-snug">
                   {q.question}
                 </div>
               </div>
@@ -183,8 +185,8 @@ export default function Quiz() {
                       key={opt.weight} 
                       className={`relative flex flex-col items-center justify-center p-3 rounded-xl cursor-pointer transition-all duration-200 text-center ${
                         isSelected 
-                          ? 'bg-blue-600/20 border-2 border-blue-500 text-white shadow-lg shadow-blue-500/20 ring-2 ring-blue-500/20' 
-                          : 'bg-slate-950/70 border border-slate-800/80 text-slate-400 hover:border-slate-700 hover:bg-slate-800/50 hover:text-slate-200'
+                          ? 'bg-[#9E2E1E]/20 border-2 border-[#9E2E1E] text-white shadow-lg shadow-[#7B241E]/20 ring-2 ring-blue-500/20' 
+                          : 'bg-[#182B30]/70 border border-[#D8D7D2]/15/80 text-[#D8D7D2]/70 hover:border-[#D8D7D2]/25 hover:bg-[#164346]/50 hover:text-[#D8D7D2]'
                       }`}
                     >
                       <input
@@ -210,7 +212,7 @@ export default function Quiz() {
       </div>
 
       {/* Sticky Bottom Actions Bar */}
-      <div className="sticky bottom-4 z-30 p-4 rounded-2xl bg-slate-950/90 backdrop-blur-xl border border-slate-800 shadow-2xl flex items-center justify-between gap-4">
+      <div className="sticky bottom-4 z-30 p-4 rounded-2xl bg-[#182B30]/90 backdrop-blur-xl border border-[#D8D7D2]/15 shadow-2xl flex items-center justify-between gap-4">
         <button 
           className="btn-secondary text-xs sm:text-sm py-2.5 px-5"
           onClick={handleBack}
@@ -219,7 +221,7 @@ export default function Quiz() {
           {t('quiz_prev', '← Previous Section')}
         </button>
 
-        <div className="hidden sm:block text-xs text-slate-400 font-medium">
+        <div className="hidden sm:block text-xs text-[#D8D7D2]/70 font-medium">
           {answeredInSection} / {currentQuestions.length} {t('quiz_answered', 'answered')}
         </div>
 

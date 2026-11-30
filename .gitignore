@@ -1,15 +1,20 @@
 node_modules/
 dist/
+dist-ssr/
+build/
 .env
 .vercel/
 Docs/
 .venv/
+venv/
+env/
 .env.example
 # macOS
 .DS_Store
 
 # Windows
 Thumbs.db
+Desktop.ini
 
 # Editor/project files
 .vscode/
@@ -50,8 +55,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+*.db
+*.sqlite
+*.sqlite3
 
 # --- Machine Learning Models & Data ---
 # Ignore large model binaries to prevent repository bloat

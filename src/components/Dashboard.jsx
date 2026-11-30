@@ -146,8 +146,8 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-28 space-y-6">
-        <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-        <div className="text-xl font-medium text-slate-200 animate-pulse">Loading Your Student Dashboard...</div>
+        <div className="w-16 h-16 border-4 border-[#9E2E1E] border-t-transparent rounded-full animate-spin"></div>
+        <div className="text-xl font-medium text-[#D8D7D2] animate-pulse">Loading Your Student Dashboard...</div>
       </div>
     );
   }
@@ -162,15 +162,15 @@ export default function Dashboard() {
     <div className="max-w-6xl mx-auto space-y-8 pb-16">
       
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-blue-900/60 via-indigo-900/40 to-slate-900 border border-blue-500/30 rounded-3xl p-8 text-white shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="bg-gradient-to-r from-[#164346]/60 via-[#7B241E]/40 to-[#182B30] border border-[#9E2E1E]/30 rounded-3xl p-8 text-white shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div className="space-y-2">
-          <div className="inline-block bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs px-3 py-1 rounded-full uppercase tracking-wider font-extrabold">
+          <div className="inline-block bg-[#9E2E1E]/10 border border-[#9E2E1E]/30 text-[#D8D7D2] text-xs px-3 py-1 rounded-full uppercase tracking-wider font-extrabold">
             {t('dash_tag', 'Student Central Command')}
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold font-display">
             {t('dash_welcome', 'Welcome back')}, {profile.full_name || 'Student'}! 👋
           </h1>
-          <p className="text-slate-300 text-sm max-w-xl">
+          <p className="text-[#D8D7D2]/85 text-sm max-w-xl">
             {t('dash_subtitle', 'Track your psychometric assessment history, analyze target role skill gaps, and manage active learning milestones.')}
           </p>
         </div>
@@ -187,39 +187,39 @@ export default function Dashboard() {
 
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl shadow-sm space-y-1">
-          <div className="text-slate-400 text-xs font-bold uppercase tracking-wider">{t('dash_stat_assessments', 'Assessments Taken')}</div>
-          <div className="text-3xl font-extrabold text-blue-400">{stats.assessments_completed || 0}</div>
-          <div className="text-xs text-slate-400">O*NET Psychometric Tests</div>
+        <div className="bg-[#164346]/80 border border-[#D8D7D2]/15 p-5 rounded-2xl shadow-sm space-y-1">
+          <div className="text-[#D8D7D2]/70 text-xs font-bold uppercase tracking-wider">{t('dash_stat_assessments', 'Assessments Taken')}</div>
+          <div className="text-3xl font-extrabold text-[#D8D7D2]">{stats.assessments_completed || 0}</div>
+          <div className="text-xs text-[#D8D7D2]/70">O*NET Psychometric Tests</div>
         </div>
 
-        <div className="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl shadow-sm space-y-1">
-          <div className="text-slate-400 text-xs font-bold uppercase tracking-wider">{t('dash_stat_saved', 'Saved Careers')}</div>
+        <div className="bg-[#164346]/80 border border-[#D8D7D2]/15 p-5 rounded-2xl shadow-sm space-y-1">
+          <div className="text-[#D8D7D2]/70 text-xs font-bold uppercase tracking-wider">{t('dash_stat_saved', 'Saved Careers')}</div>
           <div className="text-3xl font-extrabold text-indigo-400">{stats.saved_careers_count || savedCareers.length}</div>
-          <div className="text-xs text-slate-400">Bookmarked Occupations</div>
+          <div className="text-xs text-[#D8D7D2]/70">Bookmarked Occupations</div>
         </div>
 
-        <div className="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl shadow-sm space-y-1">
-          <div className="text-slate-400 text-xs font-bold uppercase tracking-wider">{t('dash_stat_roadmaps', 'Active Roadmaps')}</div>
+        <div className="bg-[#164346]/80 border border-[#D8D7D2]/15 p-5 rounded-2xl shadow-sm space-y-1">
+          <div className="text-[#D8D7D2]/70 text-xs font-bold uppercase tracking-wider">{t('dash_stat_roadmaps', 'Active Roadmaps')}</div>
           <div className="text-3xl font-extrabold text-purple-400">{stats.active_roadmaps_count || roadmaps.length}</div>
-          <div className="text-xs text-slate-400">6-Month Curriculums</div>
+          <div className="text-xs text-[#D8D7D2]/70">6-Month Curriculums</div>
         </div>
 
-        <div className="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl shadow-sm space-y-1">
-          <div className="text-slate-400 text-xs font-bold uppercase tracking-wider">{t('dash_stat_progress', 'Avg Progress')}</div>
+        <div className="bg-[#164346]/80 border border-[#D8D7D2]/15 p-5 rounded-2xl shadow-sm space-y-1">
+          <div className="text-[#D8D7D2]/70 text-xs font-bold uppercase tracking-wider">{t('dash_stat_progress', 'Avg Progress')}</div>
           <div className="text-3xl font-extrabold text-emerald-400">{stats.average_roadmap_progress || 0}%</div>
-          <div className="text-xs text-slate-400">Milestones Completed</div>
+          <div className="text-xs text-[#D8D7D2]/70">Milestones Completed</div>
         </div>
       </div>
 
       {/* Tabs Navigation */}
-      <div className="flex border-b border-slate-800 gap-6 overflow-x-auto text-sm font-semibold">
+      <div className="flex border-b border-[#D8D7D2]/15 gap-6 overflow-x-auto text-sm font-semibold">
         <button
           onClick={() => setActiveTab('overview')}
           className={`pb-3 px-1 border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'overview'
-              ? 'border-blue-500 text-blue-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-[#9E2E1E] text-[#D8D7D2]'
+              : 'border-transparent text-[#D8D7D2]/70 hover:text-[#D8D7D2]'
           }`}
         >
           {t('dash_tab_overview', '📊 Overview')}
@@ -228,8 +228,8 @@ export default function Dashboard() {
           onClick={() => setActiveTab('saved_careers')}
           className={`pb-3 px-1 border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'saved_careers'
-              ? 'border-blue-500 text-blue-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-[#9E2E1E] text-[#D8D7D2]'
+              : 'border-transparent text-[#D8D7D2]/70 hover:text-[#D8D7D2]'
           }`}
         >
           {t('dash_tab_saved', '⭐ Saved Careers')} ({savedCareers.length})
@@ -238,8 +238,8 @@ export default function Dashboard() {
           onClick={() => setActiveTab('roadmaps')}
           className={`pb-3 px-1 border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'roadmaps'
-              ? 'border-blue-500 text-blue-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-[#9E2E1E] text-[#D8D7D2]'
+              : 'border-transparent text-[#D8D7D2]/70 hover:text-[#D8D7D2]'
           }`}
         >
           {t('dash_tab_roadmaps', '🗺️ My Roadmaps')} ({roadmaps.length})
@@ -248,8 +248,8 @@ export default function Dashboard() {
           onClick={() => setActiveTab('assessments')}
           className={`pb-3 px-1 border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'assessments'
-              ? 'border-blue-500 text-blue-400'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-[#9E2E1E] text-[#D8D7D2]'
+              : 'border-transparent text-[#D8D7D2]/70 hover:text-[#D8D7D2]'
           }`}
         >
           {t('dash_tab_history', '📝 Assessment History')} ({assessments.length})
@@ -276,10 +276,10 @@ export default function Dashboard() {
                   ))}
                 </div>
               ) : (
-                <div className="text-slate-400 text-sm py-4">
+                <div className="text-[#D8D7D2]/70 text-sm py-4">
                   Take the career assessment to identify your 30-feature psychometric strengths.
                   <div className="mt-3">
-                    <Link to="/quiz" className="text-blue-400 font-semibold hover:underline">
+                    <Link to="/quiz" className="text-[#D8D7D2] font-semibold hover:underline">
                       Start Assessment Now →
                     </Link>
                   </div>
@@ -288,21 +288,21 @@ export default function Dashboard() {
             </div>
 
             {/* Quick Next Steps */}
-            <div className="card space-y-3 bg-gradient-to-br from-indigo-950/30 to-slate-900/90 border-indigo-900/50">
+            <div className="card space-y-3 bg-gradient-to-br from-indigo-950/30 to-[#182B30]/90 border-indigo-900/50">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <span>🎯</span> Recommended Action Items
               </h2>
-              <ul className="space-y-2.5 text-sm text-slate-300">
+              <ul className="space-y-2.5 text-sm text-[#D8D7D2]/85">
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-400 font-bold">•</span>
+                  <span className="text-[#D8D7D2] font-bold">•</span>
                   <span>Explore <strong>Skill Gaps</strong> on your bookmarked careers to identify certification targets.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-400 font-bold">•</span>
+                  <span className="text-[#D8D7D2] font-bold">•</span>
                   <span>Complete current <strong>Month 1-2 Milestones</strong> in your active learning roadmap.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-400 font-bold">•</span>
+                  <span className="text-[#D8D7D2] font-bold">•</span>
                   <span>Keep your profile information updated for optimal recommendations.</span>
                 </li>
               </ul>
@@ -315,7 +315,7 @@ export default function Dashboard() {
             <div className="flex justify-between items-center">
               <h2 className="text-xl font-bold text-white">Saved Career Bookmarks</h2>
               {savedCareers.length > 0 && (
-                <button onClick={() => setActiveTab('saved_careers')} className="text-blue-400 text-sm font-semibold hover:underline">
+                <button onClick={() => setActiveTab('saved_careers')} className="text-[#D8D7D2] text-sm font-semibold hover:underline">
                   View All ({savedCareers.length}) →
                 </button>
               )}
@@ -328,16 +328,16 @@ export default function Dashboard() {
                     <div className="flex justify-between items-start">
                       <div>
                         <h3 className="font-bold text-lg text-white">{career.career_title}</h3>
-                        <div className="text-xs text-blue-400 font-semibold">{career.domain}</div>
+                        <div className="text-xs text-[#D8D7D2] font-semibold">{career.domain}</div>
                       </div>
                       {career.match_score && (
-                        <span className="bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs px-2.5 py-1 rounded-full font-bold">
+                        <span className="bg-[#9E2E1E]/10 border border-[#9E2E1E]/30 text-[#D8D7D2] text-xs px-2.5 py-1 rounded-full font-bold">
                           {career.match_score}% Match
                         </span>
                       )}
                     </div>
-                    <p className="text-slate-400 text-xs line-clamp-2">{career.description}</p>
-                    <div className="flex gap-2 pt-2 border-t border-slate-800">
+                    <p className="text-[#D8D7D2]/70 text-xs line-clamp-2">{career.description}</p>
+                    <div className="flex gap-2 pt-2 border-t border-[#D8D7D2]/15">
                       <button
                         onClick={() => handleOpenSkillGap(career)}
                         className="btn-outline text-xs py-1.5 px-3"
@@ -355,10 +355,10 @@ export default function Dashboard() {
                 ))}
               </div>
             ) : (
-              <div className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-8 text-center space-y-3">
+              <div className="bg-[#164346]/50 border border-dashed border-[#D8D7D2]/15 rounded-2xl p-8 text-center space-y-3">
                 <div className="text-3xl">📌</div>
-                <div className="text-slate-200 font-bold">No saved careers yet</div>
-                <p className="text-slate-400 text-sm max-w-md mx-auto">
+                <div className="text-[#D8D7D2] font-bold">No saved careers yet</div>
+                <p className="text-[#D8D7D2]/70 text-sm max-w-md mx-auto">
                   Take the career assessment and click "Save Career" on any recommendation to keep it here.
                 </p>
                 <Link to="/result" className="btn inline-block text-xs py-2 px-4">
@@ -381,20 +381,20 @@ export default function Dashboard() {
                   <div className="flex justify-between items-start">
                     <div>
                       <h3 className="font-bold text-xl text-white">{career.career_title}</h3>
-                      <div className="text-sm text-blue-400 font-semibold mt-0.5">{career.domain}</div>
+                      <div className="text-sm text-[#D8D7D2] font-semibold mt-0.5">{career.domain}</div>
                     </div>
                     <button
                       onClick={(e) => handleRemoveSavedCareer(career.id || career.career_title, e)}
-                      className="text-slate-400 hover:text-red-400 p-1 transition-colors text-lg"
+                      className="text-[#D8D7D2]/70 hover:text-red-400 p-1 transition-colors text-lg"
                       title="Remove Bookmark"
                     >
                       ✕
                     </button>
                   </div>
 
-                  <p className="text-slate-300 text-sm leading-relaxed">{career.description}</p>
+                  <p className="text-[#D8D7D2]/85 text-sm leading-relaxed">{career.description}</p>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-800 gap-2">
+                  <div className="flex items-center justify-between pt-4 border-t border-[#D8D7D2]/15 gap-2">
                     <button
                       onClick={() => handleOpenSkillGap(career)}
                       className="btn-outline text-xs py-2 px-3.5"
@@ -414,10 +414,10 @@ export default function Dashboard() {
               ))}
             </div>
           ) : (
-            <div className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-12 text-center space-y-3">
+            <div className="bg-[#164346]/50 border border-dashed border-[#D8D7D2]/15 rounded-2xl p-12 text-center space-y-3">
               <div className="text-4xl">⭐</div>
               <h3 className="text-lg font-bold text-white">Your Saved Careers will appear here</h3>
-              <p className="text-slate-400 text-sm max-w-md mx-auto">
+              <p className="text-[#D8D7D2]/70 text-sm max-w-md mx-auto">
                 Explore recommended occupations and click the bookmark icon to save them for easy reference.
               </p>
               <Link to="/result" className="btn inline-block text-xs py-2 px-4 mt-2">
@@ -452,16 +452,16 @@ export default function Dashboard() {
                     </button>
                   </div>
 
-                  <p className="text-slate-300 text-sm leading-relaxed">{rm.summary}</p>
+                  <p className="text-[#D8D7D2]/85 text-sm leading-relaxed">{rm.summary}</p>
 
-                  <div className="space-y-2 pt-2 border-t border-slate-800">
-                    <div className="flex justify-between text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  <div className="space-y-2 pt-2 border-t border-[#D8D7D2]/15">
+                    <div className="flex justify-between text-xs font-bold text-[#D8D7D2]/70 uppercase tracking-wider">
                       <span>Curriculum Progress</span>
-                      <span className="text-blue-400">{rm.progress_percentage || 0}% Complete</span>
+                      <span className="text-[#D8D7D2]">{rm.progress_percentage || 0}% Complete</span>
                     </div>
-                    <div className="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                    <div className="w-full bg-[#182B30] rounded-full h-2.5 overflow-hidden border border-[#D8D7D2]/15">
                       <div
-                        className="bg-gradient-to-r from-blue-500 to-indigo-500 h-2.5 rounded-full transition-all duration-500"
+                        className="bg-gradient-to-r from-[#9E2E1E] to-[#7B241E] h-2.5 rounded-full transition-all duration-500"
                         style={{ width: `${rm.progress_percentage || 0}%` }}
                       ></div>
                     </div>
@@ -470,10 +470,10 @@ export default function Dashboard() {
               ))}
             </div>
           ) : (
-            <div className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-12 text-center space-y-3">
+            <div className="bg-[#164346]/50 border border-dashed border-[#D8D7D2]/15 rounded-2xl p-12 text-center space-y-3">
               <div className="text-4xl">🗺️</div>
               <h3 className="text-lg font-bold text-white">No Learning Roadmaps Generated Yet</h3>
-              <p className="text-slate-400 text-sm max-w-md mx-auto">
+              <p className="text-[#D8D7D2]/70 text-sm max-w-md mx-auto">
                 Generate personalized month-by-month learning roadmaps from your career recommendation results.
               </p>
               <Link to="/result" className="btn inline-block text-xs py-2 px-4 mt-2">
@@ -490,10 +490,10 @@ export default function Dashboard() {
           {assessments.length > 0 ? (
             <div className="card p-0 overflow-hidden divide-y divide-slate-800">
               {assessments.map((a, idx) => (
-                <div key={idx} className="p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:bg-slate-800/30 transition-colors">
+                <div key={idx} className="p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:bg-[#164346]/30 transition-colors">
                   <div>
                     <div className="font-bold text-white">30-Feature Psychometric Assessment V2</div>
-                    <div className="text-xs text-slate-400 mt-1">
+                    <div className="text-xs text-[#D8D7D2]/70 mt-1">
                       Completed on {new Date(a.completed_at).toLocaleDateString()} at {new Date(a.completed_at).toLocaleTimeString()}
                     </div>
                   </div>
@@ -515,10 +515,10 @@ export default function Dashboard() {
               ))}
             </div>
           ) : (
-            <div className="bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl p-12 text-center space-y-3">
+            <div className="bg-[#164346]/50 border border-dashed border-[#D8D7D2]/15 rounded-2xl p-12 text-center space-y-3">
               <div className="text-4xl">📝</div>
               <h3 className="text-lg font-bold text-white">No Assessment Records Found</h3>
-              <p className="text-slate-400 text-sm max-w-md mx-auto">
+              <p className="text-[#D8D7D2]/70 text-sm max-w-md mx-auto">
                 Complete the 66-question career assessment to discover your top domains and matched occupations.
               </p>
               <Link to="/quiz" className="btn inline-block text-xs py-2 px-4 mt-2">

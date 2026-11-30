@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Saarthi AI - Career Intelligence",
+  "short_name": "Saarthi AI",
+  "description": "Intelligent Career Guidance & Learning Roadmaps",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#182B30",
+  "theme_color": "#182B30",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

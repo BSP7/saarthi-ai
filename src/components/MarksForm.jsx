@@ -25,9 +25,9 @@ export default function MarksForm({ onContinue }) {
     <div className="max-w-xl mx-auto py-8">
       <form onSubmit={handleSubmit} className="card-gradient space-y-6">
         <div>
-          <span className="badge-glow-blue text-xs mb-2">Academic Assessment Pathway</span>
-          <h2 className="text-2xl font-extrabold text-white font-display">{t('enter_marks')}</h2>
-          <p className="text-xs text-slate-400 mt-1">Provide your recent academic scores to calibrate initial career alignments.</p>
+          <span className="badge-glow-blue text-xs mb-2">{t('marks_tag', 'Academic Assessment Pathway')}</span>
+          <h2 className="text-2xl font-extrabold text-white font-display">{t('enter_marks', 'Enter Academic Marks')}</h2>
+          <p className="text-xs text-[#D8D7D2]/70 mt-1">{t('marks_desc', 'Provide your recent academic scores to calibrate initial career alignments.')}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -49,9 +49,9 @@ export default function MarksForm({ onContinue }) {
           <div>
             <label className="label" htmlFor="secondLanguage">{t('second_language')}</label>
             <select id="secondLanguage" className="select w-full" value={secondLanguage} onChange={(e) => setSecondLanguage(e.target.value)}>
-              <option value="kannada" className="bg-slate-900">{t('kannada')}</option>
-              <option value="hindi" className="bg-slate-900">{t('hindi')}</option>
-              <option value="telugu" className="bg-slate-900">{t('telugu')}</option>
+              <option value="kannada" className="bg-[#164346]">{t('kannada')}</option>
+              <option value="hindi" className="bg-[#164346]">{t('hindi')}</option>
+              <option value="telugu" className="bg-[#164346]">{t('telugu')}</option>
             </select>
           </div>
         </div>
@@ -59,10 +59,10 @@ export default function MarksForm({ onContinue }) {
         <div>
           <label className="label" htmlFor="goal">{t('desired_goal')}</label>
           <select id="goal" className="select w-full" value={goal} onChange={(e) => setGoal(e.target.value)}>
-            <option value="engineering" className="bg-slate-900">{t('engineering')}</option>
-            <option value="medicine" className="bg-slate-900">{t('medicine')}</option>
-            <option value="commerce" className="bg-slate-900">{t('commerce')}</option>
-            <option value="arts" className="bg-slate-900">{t('arts')}</option>
+            <option value="engineering" className="bg-[#164346]">{t('engineering')}</option>
+            <option value="medicine" className="bg-[#164346]">{t('medicine')}</option>
+            <option value="commerce" className="bg-[#164346]">{t('commerce')}</option>
+            <option value="arts" className="bg-[#164346]">{t('arts')}</option>
           </select>
         </div>
 

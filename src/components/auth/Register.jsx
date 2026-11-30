@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Input } from '../ui/Input';
 
 export default function Register() {
+    const { t } = useTranslation();
     const { register, login } = useAuth();
     const navigate = useNavigate();
     const [fullName, setFullName] = useState('');
@@ -31,9 +33,9 @@ export default function Register() {
         <div className="max-w-md mx-auto py-12">
             <div className="card-gradient space-y-6">
                 <div className="text-center space-y-1">
-                    <span className="badge-glow-blue text-xs mb-2">Student Registration</span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">Create Your Account</h2>
-                    <p className="text-xs text-slate-400">Unlock full access to AI recommendations and roadmaps.</p>
+                    <span className="badge-glow-blue text-xs mb-2">{t('auth_student_reg', 'Student Registration')}</span>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">{t('auth_signup_title', 'Create Your Account')}</h2>
+                    <p className="text-xs text-[#D8D7D2]/70">{t('auth_signup_desc', 'Unlock full access to AI recommendations and roadmaps.')}</p>
                 </div>
 
                 {error && (
@@ -44,7 +46,7 @@ export default function Register() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <Input
-                        label="Full Name"
+                        label={t('auth_fullname', 'Full Name')}
                         id="fullName"
                         type="text"
                         required
@@ -53,7 +55,7 @@ export default function Register() {
                         onChange={(e) => setFullName(e.target.value)}
                     />
                     <Input
-                        label="Email Address"
+                        label={t('auth_email', 'Email Address')}
                         id="email"
                         type="email"
                         required
@@ -62,24 +64,24 @@ export default function Register() {
                         onChange={(e) => setEmail(e.target.value)}
                     />
                     <Input
-                        label="Password"
+                        label={t('auth_password', 'Password')}
                         id="password"
                         type="password"
                         required
-                        placeholder="Minimum 8 characters"
+                        placeholder={t('auth_pw_min', 'Minimum 8 characters')}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        error={password && password.length < 8 ? "Password must be at least 8 characters" : ""}
+                        error={password && password.length < 8 ? t('auth_pw_min_err', 'Password must be at least 8 characters') : ""}
                     />
                     <button type="submit" disabled={isLoading} className="btn w-full py-3 mt-2">
-                        {isLoading ? 'Processing...' : 'Create Free Account →'}
+                        {isLoading ? t('processing', 'Processing...') : t('auth_signup_btn', 'Create Free Account →')}
                     </button>
                 </form>
 
-                <p className="text-center text-xs text-slate-400">
-                    Already have an account?{' '}
-                    <Link to="/login" className="text-blue-400 font-bold hover:underline">
-                        Sign In
+                <p className="text-center text-xs text-[#D8D7D2]/70">
+                    {t('auth_has_account', 'Already have an account?')}{' '}
+                    <Link to="/login" className="text-[#D8D7D2] font-bold hover:underline">
+                        {t('nav_signin', 'Sign In')}
                     </Link>
                 </p>
             </div>
