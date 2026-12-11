@@ -30,8 +30,18 @@ export default function Register() {
     };
 
     return (
-        <div className="max-w-md mx-auto py-12">
+        <div className="max-w-md mx-auto py-10">
             <div className="card-gradient space-y-6">
+                {/* Auth Mode Switcher */}
+                <div className="grid grid-cols-2 gap-1.5 bg-[#182B30]/90 p-1 rounded-xl border border-[#D8D7D2]/15 text-xs font-bold">
+                    <Link to="/login" className="py-2 text-center rounded-lg text-[#D8D7D2]/70 hover:text-white transition-colors">
+                        {t('nav_signin', 'Sign In')}
+                    </Link>
+                    <div className="py-2 text-center rounded-lg bg-[#9E2E1E] text-[#D8D7D2] shadow-sm">
+                        {t('auth_create_one_free', 'Create Account')}
+                    </div>
+                </div>
+
                 <div className="text-center space-y-1">
                     <span className="badge-glow-blue text-xs mb-2">{t('auth_student_reg', 'Student Registration')}</span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">{t('auth_signup_title', 'Create Your Account')}</h2>
@@ -78,12 +88,19 @@ export default function Register() {
                     </button>
                 </form>
 
-                <p className="text-center text-xs text-[#D8D7D2]/70">
-                    {t('auth_has_account', 'Already have an account?')}{' '}
-                    <Link to="/login" className="text-[#D8D7D2] font-bold hover:underline">
-                        {t('nav_signin', 'Sign In')}
-                    </Link>
-                </p>
+                <div className="space-y-2 text-center text-xs text-[#D8D7D2]/70">
+                    <p>
+                        {t('auth_has_account', 'Already have an account?')}{' '}
+                        <Link to="/login" className="text-[#D8D7D2] font-bold hover:underline">
+                            {t('nav_signin', 'Sign In')}
+                        </Link>
+                    </p>
+                    <p>
+                        <Link to="/" className="text-[#D8D7D2]/60 hover:text-[#D8D7D2] underline">
+                            {t('auth_continue_guest', 'Continue as Guest (Offline Mode)')}
+                        </Link>
+                    </p>
+                </div>
             </div>
         </div>
     );

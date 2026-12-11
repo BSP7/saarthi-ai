@@ -149,5 +149,9 @@
   "quiz_sec_abilities_title": "Cognitive & Analytical Abilities",
   "quiz_sec_abilities_desc": "Evaluate your capacity for Deductive & Inductive Reasoning, Mathematical Reasoning & Information Ordering.",
   "quiz_sec_knowledge_title": "Domain Knowledge Areas",
-  "quiz_sec_knowledge_desc": "Gauge your familiarity with Computers, Mathematics, Engineering, Business, Psychology & Healthcare."
+  "quiz_sec_knowledge_desc": "Gauge your familiarity with Computers, Mathematics, Engineering, Business, Psychology & Healthcare.",
+  "lang_prompt_title": "Choose Your Preferred Language",
+  "lang_prompt_desc": "Select a language to personalize your Saarthi AI experience. You can change it anytime from the top bar.",
+  "auth_session_expired": "Your session has expired. Please sign in again to continue.",
+  "auth_continue_guest": "Continue as Guest (Offline Mode)"
 }

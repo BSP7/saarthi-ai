@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Routes, Route, Link, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import Home from './components/Home.jsx'
 import MarksForm from './components/MarksForm.jsx'
@@ -10,6 +10,7 @@ import Login from './components/auth/Login.jsx'
 import Register from './components/auth/Register.jsx'
 import Profile from './components/Profile.jsx'
 import LanguageSwitcher from './components/ui/LanguageSwitcher.jsx'
+import LanguagePrompt from './components/ui/LanguagePrompt.jsx'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from './contexts/AuthContext.jsx'
 
@@ -23,8 +24,15 @@ export default function App() {
 
   const isActive = (path) => location.pathname === path
 
+  useEffect(() => {
+    const onSessionExpired = () => navigate('/login?expired=1', { replace: true })
+    window.addEventListener('auth:logout', onSessionExpired)
+    return () => window.removeEventListener('auth:logout', onSessionExpired)
+  }, [navigate])
+
   return (
     <div className="min-h-screen bg-[#182B30] text-[#D8D7D2] flex flex-col selection:bg-[#9E2E1E]/35 selection:text-[#D8D7D2] relative overflow-x-hidden font-sans">
+      <LanguagePrompt />
       
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none z-0">
