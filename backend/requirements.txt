@@ -6,6 +6,7 @@ numpy
 python-dotenv
 sqlalchemy
 psycopg2-binary
+psycopg[binary]
 alembic
 pydantic[email]
 bcrypt
