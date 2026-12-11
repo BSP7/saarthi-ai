@@ -1,9 +1,12 @@
+import json
 import os
 from functools import lru_cache
-from typing import List
+from typing import List, Union
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _DEFAULT_SECRET = "super-secret-key-replace-in-production"
+_DEFAULT_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
 
 class Settings(BaseSettings):
@@ -21,7 +24,21 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
-    BACKEND_CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    BACKEND_CORS_ORIGINS: Union[str, List[str]] = _DEFAULT_ORIGINS
+
+    @field_validator("BACKEND_CORS_ORIGINS", mode="before")
+    @classmethod
+    def parse_cors_origins(cls, v):
+        if isinstance(v, list):
+            return v
+        if isinstance(v, str):
+            s = v.strip()
+            if not s:
+                return _DEFAULT_ORIGINS
+            if s.startswith("["):
+                return json.loads(s)
+            return [origin.strip().rstrip("/") for origin in s.split(",") if origin.strip()]
+        return _DEFAULT_ORIGINS
 
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=True, extra="ignore")
 
