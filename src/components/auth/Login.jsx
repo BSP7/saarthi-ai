@@ -41,7 +41,7 @@ export default function Login() {
                     <div className="py-2 text-center rounded-lg bg-[#9E2E1E] text-[#D8D7D2] shadow-sm">
                         {t('nav_signin', 'Sign In')}
                     </div>
-                    <Link to="/register" className="py-2 text-center rounded-lg text-[#D8D7D2]/70 hover:text-white transition-colors">
+                    <Link to="/register" state={location.state} className="py-2 text-center rounded-lg text-[#D8D7D2]/70 hover:text-white transition-colors">
                         {t('auth_create_one_free', 'Create Account')}
                     </Link>
                 </div>
@@ -91,7 +91,7 @@ export default function Login() {
                 <div className="space-y-2 text-center text-xs text-[#D8D7D2]/70">
                     <p>
                         {t('auth_no_account', "Don't have an account?")}{' '}
-                        <Link to="/register" className="text-[#D8D7D2] font-bold hover:underline">
+                        <Link to="/register" state={location.state} className="text-[#D8D7D2] font-bold hover:underline">
                             {t('auth_create_one_free', 'Create One Free')}
                         </Link>
                     </p>

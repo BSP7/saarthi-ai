@@ -23,6 +23,8 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const isActive = (path) => location.pathname === path
+  const requireAuth = (el) =>
+    isLoading ? <div className="flex justify-center items-center h-64">Loading...</div> : isAuthenticated ? el : <Navigate to="/login" state={{ from: location }} replace />
 
   useEffect(() => {
     const onSessionExpired = () => navigate('/login?expired=1', { replace: true })
@@ -176,8 +178,8 @@ export default function App() {
       <main className="container py-8 relative z-10 flex-1">
         <Routes>
           <Route path="/" element={<Home setMode={setMode} />} />
-          <Route path="/marks" element={<MarksForm onContinue={(payload) => navigate('/quiz', { state: { mode: 'studying', payload } })} />} />
-          <Route path="/quiz" element={<Quiz />} />
+          <Route path="/marks" element={requireAuth(<MarksForm onContinue={(payload) => navigate('/quiz', { state: { mode: 'studying', payload } })} />)} />
+          <Route path="/quiz" element={requireAuth(<Quiz />)} />
           <Route path="/result" element={<Result />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/roadmap" element={<RoadmapView />} />
@@ -185,7 +187,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           
-          <Route path="/profile" element={isLoading ? <div className="flex justify-center items-center h-64">Loading...</div> : isAuthenticated ? <Profile /> : <Navigate to="/login" state={{ from: location }} replace />} />
+          <Route path="/profile" element={requireAuth(<Profile />)} />
         </Routes>
       </main>
 

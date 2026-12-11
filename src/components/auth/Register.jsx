@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Input } from '../ui/Input';
 
@@ -8,6 +8,8 @@ export default function Register() {
     const { t } = useTranslation();
     const { register, login } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+    const redirectTo = location.state?.from?.pathname || '/dashboard';
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -21,7 +23,7 @@ export default function Register() {
         try {
             await register(fullName, email, password);
             await login(email, password);
-            navigate('/dashboard');
+            navigate(redirectTo, { replace: true });
         } catch (err) {
             setError(err.response?.data?.detail || 'Failed to register');
         } finally {
@@ -34,7 +36,7 @@ export default function Register() {
             <div className="card-gradient space-y-6">
                 {/* Auth Mode Switcher */}
                 <div className="grid grid-cols-2 gap-1.5 bg-[#182B30]/90 p-1 rounded-xl border border-[#D8D7D2]/15 text-xs font-bold">
-                    <Link to="/login" className="py-2 text-center rounded-lg text-[#D8D7D2]/70 hover:text-white transition-colors">
+                    <Link to="/login" state={location.state} className="py-2 text-center rounded-lg text-[#D8D7D2]/70 hover:text-white transition-colors">
                         {t('nav_signin', 'Sign In')}
                     </Link>
                     <div className="py-2 text-center rounded-lg bg-[#9E2E1E] text-[#D8D7D2] shadow-sm">
@@ -91,7 +93,7 @@ export default function Register() {
                 <div className="space-y-2 text-center text-xs text-[#D8D7D2]/70">
                     <p>
                         {t('auth_has_account', 'Already have an account?')}{' '}
-                        <Link to="/login" className="text-[#D8D7D2] font-bold hover:underline">
+                        <Link to="/login" state={location.state} className="text-[#D8D7D2] font-bold hover:underline">
                             {t('nav_signin', 'Sign In')}
                         </Link>
                     </p>
