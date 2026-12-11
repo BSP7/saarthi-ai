@@ -35,7 +35,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#182B30] text-[#D8D7D2] flex flex-col selection:bg-[#9E2E1E]/35 selection:text-[#D8D7D2] relative overflow-x-hidden font-sans">
       <LanguagePrompt />
-      
+
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-[-10%] left-[20%] w-[600px] h-[500px] bg-[#164346]/45 rounded-full blur-[140px]"></div>
@@ -46,7 +46,7 @@ export default function App() {
       {/* Floating Glassmorphic Header */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-[#182B30]/85 border-b border-[#164346] transition-all">
         <div className="container flex items-center justify-between py-3.5">
-          
+
           {/* Logo & Main Nav */}
           <div className="flex items-center gap-8">
             <Link to="/" className="flex items-center gap-2.5 group">
@@ -63,34 +63,33 @@ export default function App() {
               </div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1.5 bg-[#164346]/60 p-1 rounded-xl border border-[#D8D7D2]/15 text-sm">
-              <Link 
-                to="/" 
-                className={`px-3.5 py-1.5 rounded-lg font-medium transition-all ${
-                  isActive('/') ? 'bg-[#9E2E1E]/25 text-[#D8D7D2] border border-[#9E2E1E]/60 shadow-sm' : 'text-[#D8D7D2]/80 hover:text-white hover:bg-[#164346]'
-                }`}
-              >
-                {t('nav_home', 'Home')}
-              </Link>
-              <Link 
-                to="/quiz" 
-                className={`px-3.5 py-1.5 rounded-lg font-medium transition-all ${
-                  isActive('/quiz') ? 'bg-[#9E2E1E]/25 text-[#D8D7D2] border border-[#9E2E1E]/60 shadow-sm' : 'text-[#D8D7D2]/80 hover:text-white hover:bg-[#164346]'
-                }`}
-              >
-                {t('nav_assessment', 'Assessment')}
-              </Link>
-              <Link 
-                to="/dashboard" 
-                className={`px-3.5 py-1.5 rounded-lg font-medium transition-all ${
-                  isActive('/dashboard') ? 'bg-[#9E2E1E]/25 text-[#D8D7D2] border border-[#9E2E1E]/60 shadow-sm' : 'text-[#D8D7D2]/80 hover:text-white hover:bg-[#164346]'
-                }`}
-              >
-                {t('nav_dashboard', 'Dashboard')}
-              </Link>
-            </nav>
+            {isAuthenticated && (
+              <nav className="hidden md:flex items-center gap-1.5 bg-[#164346]/60 p-1 rounded-xl border border-[#D8D7D2]/15 text-sm">
+                <Link
+                  to="/"
+                  className={`px-3.5 py-1.5 rounded-lg font-medium transition-all ${isActive('/') ? 'bg-[#9E2E1E]/25 text-[#D8D7D2] border border-[#9E2E1E]/60 shadow-sm' : 'text-[#D8D7D2]/80 hover:text-white hover:bg-[#164346]'
+                    }`}
+                >
+                  {t('nav_home', 'Home')}
+                </Link>
+                <Link
+                  to="/quiz"
+                  className={`px-3.5 py-1.5 rounded-lg font-medium transition-all ${isActive('/quiz') ? 'bg-[#9E2E1E]/25 text-[#D8D7D2] border border-[#9E2E1E]/60 shadow-sm' : 'text-[#D8D7D2]/80 hover:text-white hover:bg-[#164346]'
+                    }`}
+                >
+                  {t('nav_assessment', 'Assessment')}
+                </Link>
+                <Link
+                  to="/dashboard"
+                  className={`px-3.5 py-1.5 rounded-lg font-medium transition-all ${isActive('/dashboard') ? 'bg-[#9E2E1E]/25 text-[#D8D7D2] border border-[#9E2E1E]/60 shadow-sm' : 'text-[#D8D7D2]/80 hover:text-white hover:bg-[#164346]'
+                    }`}
+                >
+                  {t('nav_dashboard', 'Dashboard')}
+                </Link>
+              </nav>
+            )}
           </div>
-          
+
           {/* User Controls & Language Switcher */}
           <div className="flex items-center gap-3">
             {!isLoading && (
@@ -103,8 +102,8 @@ export default function App() {
                     <Link to="/profile" className="hidden sm:inline-flex btn-secondary text-xs py-2 px-3.5">
                       👤 {t('nav_profile', 'Profile')}
                     </Link>
-                    <button 
-                      onClick={logout} 
+                    <button
+                      onClick={logout}
                       className="px-3 py-1.5 text-xs font-semibold text-[#D8D7D2] hover:text-white bg-[#7B241E]/40 hover:bg-[#9E2E1E]/50 border border-[#9E2E1E]/40 rounded-lg transition-colors"
                     >
                       {t('nav_logout', 'Logout')}
@@ -127,43 +126,45 @@ export default function App() {
             <LanguageSwitcher />
 
             {/* Mobile Menu Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl bg-[#164346] border border-[#D8D7D2]/15 text-[#D8D7D2] hover:text-white"
-            >
-              {mobileMenuOpen ? '✕' : '☰'}
-            </button>
+            {isAuthenticated && (
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="md:hidden p-2 rounded-xl bg-[#164346] border border-[#D8D7D2]/15 text-[#D8D7D2] hover:text-white"
+              >
+                {mobileMenuOpen ? '✕' : '☰'}
+              </button>
+            )}
           </div>
 
         </div>
 
         {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
+        {isAuthenticated && mobileMenuOpen && (
           <div className="md:hidden border-t border-[#164346] bg-[#182B30]/95 backdrop-blur-2xl p-4 space-y-3 animate-fadeIn">
             <div className="grid grid-cols-2 gap-2">
-              <Link 
-                to="/" 
+              <Link
+                to="/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2.5 rounded-xl text-center text-sm font-semibold bg-[#164346] border border-[#D8D7D2]/15 text-[#D8D7D2]"
               >
                 🏠 {t('nav_home', 'Home')}
               </Link>
-              <Link 
-                to="/quiz" 
+              <Link
+                to="/quiz"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2.5 rounded-xl text-center text-sm font-semibold bg-[#9E2E1E]/25 border border-[#9E2E1E]/60 text-[#D8D7D2]"
               >
                 ✍️ {t('nav_assessment', 'Assessment')}
               </Link>
-              <Link 
-                to="/dashboard" 
+              <Link
+                to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2.5 rounded-xl text-center text-sm font-semibold bg-[#164346] border border-[#D8D7D2]/15 text-[#D8D7D2]"
               >
                 📊 {t('nav_dashboard', 'Dashboard')}
               </Link>
-              <Link 
-                to="/roadmap" 
+              <Link
+                to="/roadmap"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2.5 rounded-xl text-center text-sm font-semibold bg-[#164346] border border-[#D8D7D2]/15 text-[#D8D7D2]"
               >
@@ -181,12 +182,12 @@ export default function App() {
           <Route path="/marks" element={requireAuth(<MarksForm onContinue={(payload) => navigate('/quiz', { state: { mode: 'studying', payload } })} />)} />
           <Route path="/quiz" element={requireAuth(<Quiz />)} />
           <Route path="/result" element={<Result />} />
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/dashboard" element={requireAuth(<Dashboard />)} />
           <Route path="/roadmap" element={<RoadmapView />} />
-          
+
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          
+
           <Route path="/profile" element={requireAuth(<Profile />)} />
         </Routes>
       </main>
@@ -201,7 +202,7 @@ export default function App() {
           </div>
           <div className="flex items-center gap-4 text-[#D8D7D2]/70">
             <Link to="/quiz" className="hover:text-[#9E2E1E] transition-colors">{t('nav_assessment', 'Assessment')}</Link>
-            <Link to="/dashboard" className="hover:text-[#9E2E1E] transition-colors">{t('nav_dashboard', 'Dashboard')}</Link>
+            {isAuthenticated && <Link to="/dashboard" className="hover:text-[#9E2E1E] transition-colors">{t('nav_dashboard', 'Dashboard')}</Link>}
             <Link to="/roadmap" className="hover:text-[#9E2E1E] transition-colors">{t('nav_roadmaps', 'Roadmaps')}</Link>
           </div>
           <div className="text-[#D8D7D2]/70">

@@ -1,27 +1,29 @@
 import React from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useAuth } from '../contexts/AuthContext'
 
 export default function Home({ setMode }) {
   const navigate = useNavigate()
   const { t } = useTranslation()
+  const { isAuthenticated } = useAuth()
   const [hasSaved, setHasSaved] = React.useState(false)
 
   React.useEffect(() => {
     try {
-      const s = sessionStorage.getItem('saarthi_state') || 
-                sessionStorage.getItem('saarthi_v2_answers') || 
-                localStorage.getItem('saarthi_v2_dashboard')
+      const s = sessionStorage.getItem('saarthi_state') ||
+        sessionStorage.getItem('saarthi_v2_answers') ||
+        localStorage.getItem('saarthi_v2_dashboard')
       setHasSaved(!!s)
     } catch (e) { setHasSaved(false) }
   }, [])
 
   return (
     <div className="space-y-16 py-4">
-      
+
       {/* Hero Section */}
       <div className="text-center space-y-6 max-w-4xl mx-auto pt-6">
-        
+
         {/* Glow Tag */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#9E2E1E]/10 border border-[#9E2E1E]/20 text-[#D8D7D2] text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#7B241E]/10">
           <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
@@ -70,7 +72,7 @@ export default function Home({ setMode }) {
               </div>
             </div>
             <div className="flex items-center gap-2.5 w-full sm:w-auto">
-              <button 
+              <button
                 className="btn text-xs py-2 px-4 bg-amber-500 hover:bg-amber-600 shadow-amber-500/20 text-slate-950 font-bold"
                 onClick={() => {
                   const last = localStorage.getItem('saarthi_v2_dashboard')
@@ -80,14 +82,14 @@ export default function Home({ setMode }) {
               >
                 {t('resume_btn', 'Resume Session')}
               </button>
-              <button 
+              <button
                 className="px-3 py-2 text-xs font-semibold text-[#D8D7D2]/70 hover:text-[#D8D7D2] hover:bg-[#164346]/80 rounded-xl transition-colors"
                 onClick={() => {
                   try {
                     sessionStorage.clear()
                     localStorage.removeItem('saarthi_v2_dashboard')
                     setHasSaved(false)
-                  } catch (e) {}
+                  } catch (e) { }
                 }}
               >
                 {t('clear_btn', 'Clear')}
@@ -100,7 +102,7 @@ export default function Home({ setMode }) {
 
       {/* 3 Core Value Pillars */}
       <div className="grid md:grid-cols-3 gap-6 pt-4">
-        
+
         {/* Card 1 */}
         <div className="card space-y-4 group hover:border-[#9E2E1E]/50 hover:bg-[#164346]/90 transition-all">
           <div className="w-12 h-12 rounded-2xl bg-[#9E2E1E]/10 border border-[#9E2E1E]/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
@@ -170,9 +172,11 @@ export default function Home({ setMode }) {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto z-10">
-          <Link to="/dashboard" className="btn w-full sm:w-auto py-3 px-6 text-sm">
-            {t('hub_open_btn', 'Open Student Dashboard')}
-          </Link>
+          {isAuthenticated && (
+            <Link to="/dashboard" className="btn w-full sm:w-auto py-3 px-6 text-sm">
+              {t('hub_open_btn', 'Open Student Dashboard')}
+            </Link>
+          )}
           <Link to="/quiz" className="btn-secondary w-full sm:w-auto py-3 px-6 text-sm">
             {t('hub_take_btn', 'Take Assessment')}
           </Link>
