@@ -5,9 +5,11 @@ from dotenv import load_dotenv
 from db.base import Base
 from db.session import engine
 from ai.recommendation_v2 import load_resources
+from config import get_settings
 
 # Load environment variables
 load_dotenv()
+settings = get_settings()
 
 app = FastAPI(
     title="Saarthi AI Backend",
@@ -33,7 +35,7 @@ def on_startup():
 # Configure CORS for frontend communication
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For production, replace with the frontend URL
+    allow_origins=settings.BACKEND_CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

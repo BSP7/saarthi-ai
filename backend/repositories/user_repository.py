@@ -8,13 +8,13 @@ class UserRepository:
         self.db = db
 
     def get_user_by_email(self, email: str) -> Optional[User]:
-        return self.db.query(User).filter(User.email == email).first()
+        return self.db.query(User).filter(User.email == email.strip().lower()).first()
 
     def get_user_by_id(self, user_id: uuid.UUID) -> Optional[User]:
         return self.db.query(User).filter(User.id == user_id).first()
 
     def create_user(self, full_name: str, email: str, password_hash: str) -> User:
-        user = User(full_name=full_name, email=email, password_hash=password_hash)
+        user = User(full_name=full_name, email=email.strip().lower(), password_hash=password_hash)
         self.db.add(user)
         self.db.flush() # Flush to get the user.id before creating profile
 

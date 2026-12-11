@@ -27,7 +27,14 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
     
-    token = auth_header.split(" ")[1]
+    parts = auth_header.split(" ", 1)
+    if len(parts) != 2 or not parts[1]:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    token = parts[1]
     
     # 2. Decode token
     from core.exceptions import AuthenticationError
@@ -49,8 +56,17 @@ def get_current_user(
         )
     
     # 3. Lookup user
+    try:
+        user_uuid = uuid.UUID(user_id)
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
     user_repo = UserRepository(db)
-    user = user_repo.get_user_by_id(uuid.UUID(user_id))
+    user = user_repo.get_user_by_id(user_uuid)
     
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")

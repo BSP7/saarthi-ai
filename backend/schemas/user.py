@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 from typing import Optional, List, Dict
 import uuid
 from datetime import datetime
@@ -51,3 +51,12 @@ class ProfileUpdate(BaseModel):
     linkedin: Optional[str] = None
     github: Optional[str] = None
     bio: Optional[str] = None
+
+    @field_validator("linkedin", "github")
+    @classmethod
+    def validate_http_url(cls, v: Optional[str]) -> Optional[str]:
+        if v is None or v == "":
+            return v
+        if not v.startswith(("https://", "http://")):
+            raise ValueError("URL must start with https:// or http://")
+        return v

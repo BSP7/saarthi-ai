@@ -13,7 +13,13 @@ class RateLimiter:
         self.lock = asyncio.Lock()
 
     async def check_rate_limit(self, request: Request):
-        client_ip = request.client.host
+        forwarded_for = request.headers.get("x-forwarded-for")
+        if forwarded_for:
+            client_ip = forwarded_for.split(",")[0].strip()
+        elif request.client:
+            client_ip = request.client.host
+        else:
+            client_ip = "unknown"
         now = datetime.utcnow()
 
         async with self.lock:

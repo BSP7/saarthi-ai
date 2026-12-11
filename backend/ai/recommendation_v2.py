@@ -13,16 +13,18 @@ _features_matrix = None
 def load_resources():
     global _model, _feature_names, _dataset, _features_matrix
     base_dir = os.path.dirname(os.path.dirname(__file__))
-    
-    if _model is None:
-        model_path = os.path.join(base_dir, "ml_models", "domain_classifier_rf.pkl")
-        if os.path.exists(model_path):
-            _model = joblib.load(model_path)
-            
-    if _feature_names is None:
-        feat_path = os.path.join(base_dir, "ml_models", "feature_names_v2.pkl")
-        if os.path.exists(feat_path):
-            _feature_names = joblib.load(feat_path)
+    model_path = os.path.join(base_dir, "ml_models", "domain_classifier_rf.pkl")
+    feat_path = os.path.join(base_dir, "ml_models", "feature_names_v2.pkl")
+
+    if not os.path.exists(model_path) or not os.path.exists(feat_path):
+        from ai.train_models_v2 import train_models_v2
+        train_models_v2()
+
+    if _model is None and os.path.exists(model_path):
+        _model = joblib.load(model_path)
+
+    if _feature_names is None and os.path.exists(feat_path):
+        _feature_names = joblib.load(feat_path)
             
     if _dataset is None:
         data_path = os.path.join(base_dir, "ai", "careers_dataset_v2.csv")

@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+
 const apiClient = axios.create({
-    baseURL: 'http://localhost:8000/api', // Adjust in production
+    baseURL: API_BASE_URL,
     withCredentials: true, // Important for sending/receiving HttpOnly cookies (refresh token)
     headers: {
         'Content-Type': 'application/json'
@@ -42,7 +44,7 @@ apiClient.interceptors.response.use(
             try {
                 // Attempt to refresh the token using the HttpOnly cookie
                 const response = await axios.post(
-                    'http://localhost:8000/api/v1/auth/refresh',
+                    `${API_BASE_URL}/v1/auth/refresh`,
                     {},
                     { withCredentials: true }
                 );

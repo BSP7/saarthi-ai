@@ -187,8 +187,11 @@ class RoadmapService:
     def get_user_roadmaps(self, user_id: uuid.UUID) -> List[Roadmap]:
         return self.db.query(Roadmap).filter(Roadmap.user_id == user_id).order_by(Roadmap.created_at.desc()).all()
 
-    def toggle_step_completion(self, step_id: uuid.UUID) -> RoadmapStep:
-        step = self.db.query(RoadmapStep).filter(RoadmapStep.id == step_id).first()
+    def toggle_step_completion(self, step_id: uuid.UUID, user_id: uuid.UUID = None) -> RoadmapStep:
+        query = self.db.query(RoadmapStep).join(Roadmap).filter(RoadmapStep.id == step_id)
+        if user_id is not None:
+            query = query.filter(Roadmap.user_id == user_id)
+        step = query.first()
         if not step:
             return None
         step.is_completed = not step.is_completed

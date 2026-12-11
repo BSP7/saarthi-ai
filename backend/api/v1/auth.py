@@ -5,11 +5,13 @@ from schemas.user import UserCreate, UserLogin, UserResponse
 from schemas.token import Token
 from services.authentication_service import AuthenticationService
 from core.rate_limiter import rate_limiter
+from config import get_settings
 
 router = APIRouter()
+settings = get_settings()
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED, summary="Register a new user")
-def register(
+async def register(
     user_in: UserCreate, 
     request: Request,
     db: Session = Depends(get_db)
@@ -18,12 +20,13 @@ def register(
     Register a new user in the system.
     Requires full name, valid email, and strong password.
     """
+    await rate_limiter.check_rate_limit(request)
     auth_service = AuthenticationService(db)
     user = auth_service.register(
         full_name=user_in.full_name,
         email=user_in.email,
         password=user_in.password,
-        ip_address=request.client.host,
+        ip_address=request.client.host if request.client else None,
         device=request.headers.get("user-agent")
     )
     return user
@@ -46,7 +49,7 @@ async def login(
     access_token, refresh_token = auth_service.authenticate(
         email=user_in.email,
         password=user_in.password,
-        ip_address=request.client.host,
+        ip_address=request.client.host if request.client else None,
         device=request.headers.get("user-agent")
     )
     
@@ -55,8 +58,8 @@ async def login(
         key="refresh_token",
         value=refresh_token,
         httponly=True,
-        secure=True, # Should be true in production (HTTPS)
-        samesite="lax",
+        secure=not settings.DEBUG,
+        samesite="none" if not settings.DEBUG else "lax",
         max_age=7 * 24 * 60 * 60 # 7 days
     )
     
@@ -93,8 +96,8 @@ def refresh_token(
         key="refresh_token",
         value=new_refresh_token,
         httponly=True,
-        secure=True,
-        samesite="lax",
+        secure=not settings.DEBUG,
+        samesite="none" if not settings.DEBUG else "lax",
         max_age=7 * 24 * 60 * 60
     )
     

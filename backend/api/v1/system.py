@@ -18,5 +18,5 @@ def readiness(db: Session = Depends(get_db)):
     try:
         db.execute(text("SELECT 1"))
         return {"status": "ready", "database": "connected"}
-    except Exception as e:
-        return {"status": "not ready", "database": "disconnected", "error": str(e)}
+    except Exception:
+        return {"status": "not ready", "database": "disconnected"}

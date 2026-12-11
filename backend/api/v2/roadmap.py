@@ -106,7 +106,7 @@ def toggle_step(
         raise HTTPException(status_code=400, detail="Invalid step ID format")
     
     service = RoadmapService(db)
-    step = service.toggle_step_completion(step_uuid)
+    step = service.toggle_step_completion(step_uuid, current_user.id)
     if not step:
         raise HTTPException(status_code=404, detail="Step not found")
     
