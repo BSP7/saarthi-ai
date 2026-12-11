@@ -147,7 +147,7 @@ export default function Quiz() {
                   : 'bg-[#182B30]/40 text-[#D8D7D2]/50 border border-[#D8D7D2]/15/40'
               }`}
             >
-              <div className="truncate">{sec.icon} {sec.title.split(' ')[0]}</div>
+              <div className="truncate">{sec.icon} {t(`quiz_sec_${sec.id}_short`, sec.title.split(' ')[0])}</div>
             </button>
           ))}
         </div>
@@ -172,7 +172,7 @@ export default function Quiz() {
                   {currentSection.start + qIndex + 1}
                 </span>
                 <div className="font-semibold text-base sm:text-lg text-[#D8D7D2] leading-snug">
-                  {q.question}
+                  {t(`quiz_q_${q.id}`, q.question)}
                 </div>
               </div>
 

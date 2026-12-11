@@ -153,9 +153,9 @@ export default function Result() {
     return (
       <div className="card max-w-xl mx-auto space-y-4 text-center py-12">
         <div className="text-4xl">⚠️</div>
-        <h2 className="text-2xl font-bold text-white">Something went wrong</h2>
+        <h2 className="text-2xl font-bold text-white">{t('error_generic', 'Something went wrong')}</h2>
         <p className="text-[#D8D7D2]/70">{error}</p>
-        <button className="btn mt-4" onClick={handleReset}>Try Again</button>
+        <button className="btn mt-4" onClick={handleReset}>{t('try_again', 'Try Again')}</button>
       </div>
     )
   }

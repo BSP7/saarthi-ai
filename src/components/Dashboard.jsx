@@ -147,7 +147,7 @@ export default function Dashboard() {
     return (
       <div className="flex flex-col items-center justify-center py-28 space-y-6">
         <div className="w-16 h-16 border-4 border-[#9E2E1E] border-t-transparent rounded-full animate-spin"></div>
-        <div className="text-xl font-medium text-[#D8D7D2] animate-pulse">Loading Your Student Dashboard...</div>
+        <div className="text-xl font-medium text-[#D8D7D2] animate-pulse">{t('dash_loading', 'Loading Your Student Dashboard...')}</div>
       </div>
     );
   }
@@ -290,20 +290,20 @@ export default function Dashboard() {
             {/* Quick Next Steps */}
             <div className="card space-y-3 bg-gradient-to-br from-indigo-950/30 to-[#182B30]/90 border-indigo-900/50">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <span>🎯</span> Recommended Action Items
+                <span>🎯</span> {t('dash_action_items', 'Recommended Action Items')}
               </h2>
               <ul className="space-y-2.5 text-sm text-[#D8D7D2]/85">
                 <li className="flex items-start gap-2">
                   <span className="text-[#D8D7D2] font-bold">•</span>
-                  <span>Explore <strong>Skill Gaps</strong> on your bookmarked careers to identify certification targets.</span>
+                  <span>{t('dash_action_1', 'Explore Skill Gaps on your bookmarked careers to identify certification targets.')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#D8D7D2] font-bold">•</span>
-                  <span>Complete current <strong>Month 1-2 Milestones</strong> in your active learning roadmap.</span>
+                  <span>{t('dash_action_2', 'Complete current Month 1-2 Milestones in your active learning roadmap.')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#D8D7D2] font-bold">•</span>
-                  <span>Keep your profile information updated for optimal recommendations.</span>
+                  <span>{t('dash_action_3', 'Keep your profile information updated for optimal recommendations.')}</span>
                 </li>
               </ul>
             </div>
@@ -313,10 +313,10 @@ export default function Dashboard() {
           {/* Recent Saved Careers Preview */}
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <h2 className="text-xl font-bold text-white">Saved Career Bookmarks</h2>
+              <h2 className="text-xl font-bold text-white">{t('dash_saved_bookmarks', 'Saved Career Bookmarks')}</h2>
               {savedCareers.length > 0 && (
                 <button onClick={() => setActiveTab('saved_careers')} className="text-[#D8D7D2] text-sm font-semibold hover:underline">
-                  View All ({savedCareers.length}) →
+                  {t('dash_view_all', 'View All')} ({savedCareers.length}) →
                 </button>
               )}
             </div>
@@ -357,7 +357,7 @@ export default function Dashboard() {
             ) : (
               <div className="bg-[#164346]/50 border border-dashed border-[#D8D7D2]/15 rounded-2xl p-8 text-center space-y-3">
                 <div className="text-3xl">📌</div>
-                <div className="text-[#D8D7D2] font-bold">No saved careers yet</div>
+                <div className="text-[#D8D7D2] font-bold">{t('dash_no_saved', 'No saved careers yet')}</div>
                 <p className="text-[#D8D7D2]/70 text-sm max-w-md mx-auto">
                   Take the career assessment and click "Save Career" on any recommendation to keep it here.
                 </p>
